@@ -18,11 +18,10 @@
             {% include "user_app/forms/regform.html" %}
             {% include "user_app/forms/logform.html" %}
         </div>
+        <div id="verifyCodeBlock" style="display: none;">
+            {% include "user_app/forms/verifyform.html" %}
+        </div>
         <img src="{% static 'user_app/img/background.png' %}" alt="Computer" id = 'background'>
-    </div>
-
-    <div id="verifyCodeBlock">
-        {% include "user_app/forms/verifyform.html" %}
     </div>
 {% endblock %}
 

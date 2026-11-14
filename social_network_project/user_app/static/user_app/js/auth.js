@@ -1,3 +1,6 @@
+const STYLE_NO_DISPLAY = "display: none;"
+
+
 const authDivElement                      = document.querySelector("#regLogDiv")
 
 const regElement                          = document.querySelector("#regTitle")
@@ -13,6 +16,7 @@ const logFormElement                      = document.querySelector("#logForm")
 const verifyFormElement                   = document.querySelector("#confirmForm")
 
 const verifyFormBlockElement              = document.querySelector("#verifyCodeBlock")
+const regLogFormBlockElement              = document.querySelector("#authBox")
 
 const welcomeTextElement                  = document.querySelector("#welcomeText")
 
@@ -58,8 +62,11 @@ sendFormAction(regFormElement, (data) => {
     if (data.success) {
         console.log(data)
         verifyFormBlockElement.removeAttribute("style")
+        regLogFormBlockElement.setAttribute("style", STYLE_NO_DISPLAY)
     } else {
         console.log(data.errors)
+
+        regErrorMessagesElement.replaceChildren()
         
         for (const keyName in data.errors) {
             for (const error of data.errors[keyName]) {
@@ -74,18 +81,27 @@ sendFormAction(regFormElement, (data) => {
 
 sendFormAction(verifyFormElement, (data) => {
     if (data.success) {
-        verifyFormElement.setAttribute("style", "display: none;")
+        verifyFormBlockElement.setAttribute("style", STYLE_NO_DISPLAY)
+        regLogFormBlockElement.removeAttribute("style")
         goto("log")
     } else {
         console.log(data.errors)
         
+        verifyErrorMessagesElement.replaceChildren()
+
+        let previousError = ""
         for (const keyName in data.errors) {
             for (const error of data.errors[keyName]) {
-                const listElement = document.createElement("li")
-                listElement.textContent = error
-                verifyErrorMessagesElement.appendChild(listElement)
+                if (error != previousError) {
+                    const listElement = document.createElement("li")
+                    listElement.textContent = error
+                    verifyErrorMessagesElement.appendChild(listElement)
+
+                    previousError = error
+                }
             }
         }
+
         verifyErrorMessagesElement.removeAttribute("style")
     }
 })
@@ -96,7 +112,8 @@ sendFormAction(logFormElement, (data) => {
     } else {
         console.log(data.errors)
         
-        
+        logErrorMessagesElement.replaceChildren()
+
         for (const keyName in data.errors) {
             for (const error of data.errors[keyName]) {
                 const listElement = document.createElement("li")
@@ -121,7 +138,7 @@ function goto(page) {
         welcomeTextElement.textContent = "Приєднуйся до World IT"
         
         regFormElement.removeAttribute("style")
-        logFormElement.setAttribute("style", "display: none;")
+        logFormElement.setAttribute("style", STYLE_NO_DISPLAY)
     } else {
         regElement.style.color = "#81818D"
         regElement.style.textDecoration = "none"
@@ -130,7 +147,7 @@ function goto(page) {
 
         welcomeTextElement.textContent = "Раді тебе знову бачити!"
 
-        regFormElement.setAttribute("style", "display: none;")
+        regFormElement.setAttribute("style", STYLE_NO_DISPLAY)
         logFormElement.removeAttribute("style")
     }
 }

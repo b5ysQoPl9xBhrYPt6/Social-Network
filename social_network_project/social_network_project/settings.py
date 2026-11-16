@@ -141,3 +141,4 @@ EMAIL_USE_TLS = True
 EMAIL_USE_SSL = False
 
 LOGIN_REDIRECT_URL = reverse_lazy("/") 
+LOGOUT_REDIRECT_URL = reverse_lazy('send_reg')

@@ -24,6 +24,9 @@ class AuthView(TemplateView):
         context["email"] = self.request.session.get("email")
 
         return context
+
+class MainPageView(TemplateView):
+    template_name = 'user_app/main_page.html'
     
 
 class RegistrationView(CreateView):
@@ -94,3 +97,4 @@ class CustomLoginView(LoginView):
 
     def form_invalid(self, form: AuthenticationForm):
         return JsonResponse({"success": False, "errors": form.errors})
+

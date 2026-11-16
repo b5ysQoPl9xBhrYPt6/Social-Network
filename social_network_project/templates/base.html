@@ -1,21 +1,85 @@
+{% load static %}
+
 <!DOCTYPE html>
-<html lang="en">
+    <html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        {% block icon %}{% endblock %}
         <title>{% block title %}{% endblock %}</title>
-
-        {% load static %}
 
         <link rel="stylesheet" href="{% static 'base.css' %}">
         {% block links %}{% endblock %}
     </head>
     <body>
-        <header>
-            {% block header %}{% endblock %}
+        <header id = 'mainHeader'>
+            <img src="{% static 'img/header.png' %}" alt="Header" id="headerImage">
+
+            <div id="navigationBox">
+                <div id="buttonsBox">
+                    <button id="mainPageButton" class="all-butons">
+                        <img src="{% static 'img/icons/main.png' %}" alt="Main">
+                        <span>Головна</span>
+                    </button>
+                    <button id="publicationsButton" class="all-butons">
+                        <img src="{% static 'img/icons/publications.png' %}" alt="Publications">
+                        <span>Мої публікації</span>
+                    </button>
+                    <button id="friendsButton" class="all-butons">
+                        <img src="{% static 'img/icons/friends.png' %}" alt="Friends">
+                        <span>Друзі</span>
+                    </button>
+                    <button id="chatsButton" class="all-butons">
+                        <img src="{% static 'img/icons/chats.png' %}" alt="Chats">
+                        <span>Чати</span>
+                    </button>
+                    <button id="settingsButton" class="all-butons">
+                        <img src="{% static 'img/icons/settings.png' %}" alt="Settings">
+                        <span>Налаштування</span>
+                    </button>
+                </div>
+                
+                <a href="{% url 'send_logout' %}">
+                    <button id="exitButton">
+                        <img src="{% static 'img/icons/exit.png' %}" alt="Exit">
+                        <span>Вихід</span>
+                    </button>
+                </a>
+            </div>
         </header>
         <main>
-            {% block content %}{% endblock %}
+            <div id="userBlock">
+                <div id="userBox">
+                    <div id="userInfoBox">
+                        <div id="pictureBox">
+                            <!-- profile picture -->
+                        </div>
+
+                        <div id="usernameBox">
+                            <h1>Lina Li</h1>
+                            <p>@thelili</p>
+                        </div>
+                    </div>
+
+                    <div id="followersBox">
+                        <div id="following">
+                            <h2>566</h2>
+                            <p>Дописи</p>
+                        </div>
+                        <div id="followers">
+                            <h2>12.1k</h2>
+                            <p>Читачі</p>
+                        </div>
+                        <div id="friends">
+                            <h2>222</h2>
+                            <p>Друзі</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="contentBlock">
+                {% block content %}{% endblock %}
+            </div>
         </main>
 
         {% block scripts %}{% endblock %}

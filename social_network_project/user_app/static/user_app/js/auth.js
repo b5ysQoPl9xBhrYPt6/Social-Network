@@ -24,6 +24,10 @@ const showPasswordTextElement             = document.querySelector("#showPasswor
 const showConfirmPasswordTextElement      = document.querySelector("#showConfirmPasswordText")
 const showAuthPasswordTextElement         = document.querySelector("#showAuthPasswordText")
 
+const hidePasswordTextElement             = document.querySelector("#hidePasswordText")
+const hideConfirmPasswordTextElement      = document.querySelector("#hideConfirmPasswordText")
+const hideAuthPasswordTextElement         = document.querySelector("#hideAuthPasswordText")
+
 const code1 = document.querySelector("#code_1")
 const code2 = document.querySelector("#code_2")
 const code3 = document.querySelector("#code_3")
@@ -167,28 +171,52 @@ goto("reg")
 
 /**
  * @param {Element} inputElement
+ * @param {Element} showIcon
+ * @param {Element} hideIcon
  */
-function changeVisibility(inputElement) {
+function changeVisibility(inputElement, showIcon, hideIcon) {
     inputElement.toggleAttribute("value")
     if (inputElement.hasAttribute("value")) {
         inputElement.setAttribute("type", "text")
+        
+        showIcon.setAttribute("style", STYLE_NO_DISPLAY)
+        hideIcon.removeAttribute("style")
     } else {
         inputElement.setAttribute("type", "password")
+        
+        showIcon.removeAttribute("style")
+        hideIcon.setAttribute("style", STYLE_NO_DISPLAY)
     }
 }
 
+
 showPasswordTextElement.addEventListener("click", () => {
-    changeVisibility(passwordElement)
+    changeVisibility(passwordElement, showPasswordTextElement, hidePasswordTextElement)
 })
 
 showAuthPasswordTextElement.addEventListener("click", () => {
-    changeVisibility(authPasswordElement)
+    changeVisibility(authPasswordElement, showAuthPasswordTextElement, hideAuthPasswordTextElement)
 })
 
 showConfirmPasswordTextElement.addEventListener("click", () => {
-    changeVisibility(confirmPasswordElement)
+    changeVisibility(confirmPasswordElement, showConfirmPasswordTextElement, hideConfirmPasswordTextElement)
 })
 
+hidePasswordTextElement.addEventListener("click", () => {
+    changeVisibility(passwordElement, showPasswordTextElement, hidePasswordTextElement)
+})
+
+hideAuthPasswordTextElement.addEventListener("click", () => {
+    changeVisibility(authPasswordElement, showAuthPasswordTextElement, hideAuthPasswordTextElement)
+})
+
+hideConfirmPasswordTextElement.addEventListener("click", () => {
+    changeVisibility(confirmPasswordElement, showConfirmPasswordTextElement, hideConfirmPasswordTextElement)
+})
+
+hidePasswordTextElement.setAttribute("style", STYLE_NO_DISPLAY)
+hideConfirmPasswordTextElement.setAttribute("style", STYLE_NO_DISPLAY)
+hideAuthPasswordTextElement.setAttribute("style", STYLE_NO_DISPLAY)
 
 // ========= VERIFY FORM AUTO FIELD SELECT =========
 

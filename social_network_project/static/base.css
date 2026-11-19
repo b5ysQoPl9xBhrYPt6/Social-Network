@@ -1,11 +1,30 @@
+body {
+    background-color: #FAF8FF;
+    margin: 0px;
+}
+
 #header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    width: 100%;
+    height: 88px;
+
+}
+
+#mainHeader {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    align-items: center;
+
     background-color: #FFFFFF;
     width: 100%;
-    height: 88px;
-    padding: 24px 80px 24px 80px;
+    height: 100%;
+
+    padding-left: 80px;
+    padding-right: 80px;
 }
 
 #headerImage {
@@ -13,67 +32,168 @@
     height: 18px;
 }
 
-#navigationBox{
+#navigationBox {
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    width: 775px;
-    height: 40px;
     gap: 24px;
 }
 
-#buttonsBox{
+#buttonsBox {
     display: flex;
     flex-direction: row;
-    width: 656px;
-    height: 28px;
     gap: 22px;
 }
 
-/* #mainPageButton {
-    width: 103px;
-    height: 28px;
-    border-radius: 3px;
-}
-#publicationsButton {
-    width: 147px;
-    height: 28px;
-    border-radius: 3px;
-}
-#friendsButton {
-    width: 85px;
-    height: 28px;
-    border-radius: 3px;
-}
-#chatsButton {
-    width: 154px;
-    height: 28px;
-    border-radius: 3px;
-}
-#settingsButton {
-    width: 103px;
-    
-} */
-
-.all-buttons{
+.all-buttons {
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
+    
     height: 28px;
     border-radius: 3px;
     gap: 8px;
     padding: 4px 8px 4px 8px;
+    border: 0px;
+    background-color: transparent;
 }
 
-.all-buttons img{
-    width: 20px;
-    height: 20px;
+.all-buttons:hover {
+    cursor: pointer;
 }
 
-.all-buttons span{
-    font-family: 'GT Walsheim Regular';
+.selected-button {
+    background-color: #E9E5EE;
+}
+
+.all-buttons img {
+    width: 15px;
+    height: auto;
+}
+
+.all-buttons span {
+    font-family: 'GT Walsheim Medium';
     font-size: 16px;
     text-align: center;    
+}
+
+#exitButton {
+    display: flex;
+    align-items: center;
+    border: 1px solid #543C52;
+
+    border-radius: 100px;
+    padding: 10px 16px 10px 16px;
+    gap: 8px;
+
+    background-color: transparent;
+}
+
+#exitButton:hover {
+    cursor: pointer;
+}
+
+#exitButton img {
+    width: 15px;
+    height: auto;
+}
+#exitButton span {
+    color: #543C52;
+    font-family: "GT Walsheim Medium";
+}
+
+#userBlock{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+}
+
+#userBox{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 271px;
+    background-color: #FFFFFF;
+
+    border: 1px solid #CDCED2;
+    border-radius: 10px;
+
+    padding-top: 16px;
+    padding-bottom: 16px;
+    gap: 16px;
+}
+
+#userInfoBox{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 175px;
+    width: 350px;
+    gap: 24px;
+}
+#pictureBox{
+    width: 96px;
+    height: 96px;
+}
+#usernameBox{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    text-align: center;
+    color: #070A1C;
+}
+#usernameBox #name{
+    font-family: 'GT Walsheim Bold';
+    font-size: 24px;
+}
+#usernameBox #tag{
+    font-family: 'GT Walsheim medium';
+    font-size: 16px;
+}
+
+#followersBox {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.data-line {
+    border-right: 1px solid #8C818D;
+}
+
+.data {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 117px;
+    height: 48px;
+    gap: 7px;
+
+    font-family: 'GT Walsheim medium';
+    font-size: 16px;
+    color: #8C818D;
+}
+.main-span{
+    font-family: 'GT Walsheim bold';
+    font-size: 20px;
+    color: #070A1C;
+}
+
+#workZone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* background-color: black; */
+
 }

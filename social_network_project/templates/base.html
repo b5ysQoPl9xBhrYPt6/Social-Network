@@ -1,84 +1,88 @@
 {% load static %}
 
 <!DOCTYPE html>
-    <html lang="en">
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         {% block icon %}{% endblock %}
         <title>{% block title %}{% endblock %}</title>
 
+        <link rel="stylesheet" href="{% static 'font-faces.css' %}">
         <link rel="stylesheet" href="{% static 'base.css' %}">
         {% block links %}{% endblock %}
     </head>
     <body>
-        <header id = 'mainHeader'>
-            <img src="{% static 'img/header.png' %}" alt="Header" id="headerImage">
-
-            <div id="navigationBox">
-                <div id="buttonsBox">
-                    <button id="mainPageButton" class="all-butons">
-                        <img src="{% static 'img/icons/main.png' %}" alt="Main">
-                        <span>Головна</span>
-                    </button>
-                    <button id="publicationsButton" class="all-butons">
-                        <img src="{% static 'img/icons/publications.png' %}" alt="Publications">
-                        <span>Мої публікації</span>
-                    </button>
-                    <button id="friendsButton" class="all-butons">
-                        <img src="{% static 'img/icons/friends.png' %}" alt="Friends">
-                        <span>Друзі</span>
-                    </button>
-                    <button id="chatsButton" class="all-butons">
-                        <img src="{% static 'img/icons/chats.png' %}" alt="Chats">
-                        <span>Чати</span>
-                    </button>
-                    <button id="settingsButton" class="all-butons">
-                        <img src="{% static 'img/icons/settings.png' %}" alt="Settings">
-                        <span>Налаштування</span>
-                    </button>
-                </div>
-                
-                <a href="{% url 'send_logout' %}">
+        <header id="header">
+            <div id="mainHeader">
+                <img src="{% static 'img/header.png' %}" alt="Header" id="headerImage">
+    
+                <div id="navigationBox">
+                    <div id="buttonsBox">
+                        <button id="mainPageButton" class="all-buttons selected-button">
+                            <img src="{% static 'img/icons/main.png' %}" alt="Main">
+                            <span>Головна</span>
+                        </button>
+                        <button id="publicationsButton" class="all-buttons">
+                            <img src="{% static 'img/icons/publications.png' %}" alt="Publications">
+                            <span>Мої публікації</span>
+                        </button>
+                        <button id="friendsButton" class="all-buttons">
+                            <img src="{% static 'img/icons/friends.png' %}" alt="Friends">
+                            <span>Друзі</span>
+                        </button>
+                        <button id="chatsButton" class="all-buttons">
+                            <img src="{% static 'img/icons/chats.png' %}" alt="Chats">
+                            <span>Чати</span>
+                        </button>
+                        <button id="settingsButton" class="all-buttons">
+                            <img src="{% static 'img/icons/settings.png' %}" alt="Settings">
+                            <span>Налаштування</span>
+                        </button>
+                    </div>
+                    
                     <button id="exitButton">
                         <img src="{% static 'img/icons/exit.png' %}" alt="Exit">
                         <span>Вихід</span>
                     </button>
-                </a>
+                </div>
             </div>
         </header>
         <main>
-            <div id="userBlock">
-                <div id="userBox">
-                    <div id="userInfoBox">
-                        <div id="pictureBox">
-                            <!-- profile picture -->
+            <div id="workZone">
+                <div id="userBlock">
+                    <div id="userBox">
+                        <div id="userInfoBox">
+                            <div id="pictureBox">
+                                <!-- profile picture -->
+                            </div>
+    
+                            <div id="usernameBox">
+                                <span id= "name">Lina Li</span>
+                                <span id = "tag">@thelili</span>
+                            </div>
                         </div>
-
-                        <div id="usernameBox">
-                            <h1>Lina Li</h1>
-                            <p>@thelili</p>
-                        </div>
-                    </div>
-
-                    <div id="followersBox">
-                        <div id="following">
-                            <h2>566</h2>
-                            <p>Дописи</p>
-                        </div>
-                        <div id="followers">
-                            <h2>12.1k</h2>
-                            <p>Читачі</p>
-                        </div>
-                        <div id="friends">
-                            <h2>222</h2>
-                            <p>Друзі</p>
+    
+                        <div id="followersBox">
+                            <div class="data data-line">
+                                <span class = 'main-span'>566</span>
+                                <span>Дописи</span>
+                            </div>
+                            <div class="data data-line">
+                                <span class = 'main-span'>12.1k</span>
+                                <span>Читачі</span>
+                            </div>
+                            <div class="data">
+                                <span class = 'main-span'>222</span>
+                                <span>Друзі</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div id="contentBlock">
-                {% block content %}{% endblock %}
+                
+                <div id="contentBlock">
+                    {% block content %}{% endblock %}
+                </div>
             </div>
         </main>
 

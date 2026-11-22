@@ -140,5 +140,6 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_USE_SSL = False
 
-LOGIN_REDIRECT_URL = reverse_lazy("/") 
-LOGOUT_REDIRECT_URL = reverse_lazy('send_reg')
+LOGIN_REDIRECT_URL = reverse_lazy('auth')
+LOGOUT_REDIRECT_URL = reverse_lazy('auth')
+LOGIN_URL = reverse_lazy('auth')

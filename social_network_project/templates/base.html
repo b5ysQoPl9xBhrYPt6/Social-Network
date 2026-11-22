@@ -8,8 +8,8 @@
         {% block icon %}{% endblock %}
         <title>{% block title %}{% endblock %}</title>
 
-        <link rel="stylesheet" href="{% static 'font-faces.css' %}">
-        <link rel="stylesheet" href="{% static 'base.css' %}">
+        <link rel="stylesheet" href="{% static 'css/global-styles.css' %}">
+        <link rel="stylesheet" href="{% static 'css/base.css' %}">
         {% block links %}{% endblock %}
     </head>
     <body>
@@ -54,26 +54,26 @@
                     <div id="userBox">
                         <div id="userInfoBox">
                             <div id="pictureBox">
-                                <!-- profile picture -->
+                                {% block user_picture %}{% endblock %}
                             </div>
     
                             <div id="usernameBox">
-                                <span id= "name">Lina Li</span>
-                                <span id = "tag">@thelili</span>
+                                <span id= "name">{% block user_displayname %}{% endblock %}</span>
+                                <span id = "tag">@{% block user_username %}{% endblock %}</span>
                             </div>
                         </div>
     
                         <div id="followersBox">
                             <div class="data data-line">
-                                <span class = 'main-span'>566</span>
+                                <span class = 'main-span'>{% block user_subscribed %}{% endblock %}</span>
                                 <span>Дописи</span>
                             </div>
                             <div class="data data-line">
-                                <span class = 'main-span'>12.1k</span>
+                                <span class = 'main-span'>{% block user_subscribers %}{% endblock %}</span>
                                 <span>Читачі</span>
                             </div>
                             <div class="data">
-                                <span class = 'main-span'>222</span>
+                                <span class = 'main-span'>{% block user_friends %}{% endblock %}</span>
                                 <span>Друзі</span>
                             </div>
                         </div>
@@ -86,6 +86,22 @@
             </div>
         </main>
 
+        <div id="quitBoxCover">
+            <div id="quitBox">
+                <span>Підтвердити дію</span>
+                <span>Ви дійсно хочете вийти?</span>
+    
+                <div>
+                    <button id="cancelQuitButton" class="cancel-button"><p class="cancel-text">Скасувати</p></button>
+                    <form action="{% url 'send_logout' %}" method="post" id="quitForm">
+                        {% csrf_token %}
+                        <button id="continueQuitButton" class="continue-button"><p class="continue-text">Пітвердити</p></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <script src="{% static 'js/base.js' %}"></script>
         {% block scripts %}{% endblock %}
     </body>
 </html>

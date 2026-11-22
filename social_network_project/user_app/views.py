@@ -10,6 +10,7 @@ from .forms import RegistrationForm, VerifyCodeForm, LoginForm
 from .models import User, VerifyCode
 from django.core.mail import send_mail
 from django.conf import settings
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 class AuthView(TemplateView):
     template_name = 'user_app/auth.html'
@@ -25,6 +26,7 @@ class AuthView(TemplateView):
 
         return context
 
+# class MainPageView(LoginRequiredMixin, TemplateView):
 class MainPageView(TemplateView):
     template_name = 'user_app/main_page.html'
     

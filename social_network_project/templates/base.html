@@ -86,16 +86,16 @@
             </div>
         </main>
 
-        <div id="quitBoxCover">
+        <div id="quitBoxCover" class="overlay">
             <div id="quitBox">
-                <span>Підтвердити дію</span>
-                <span>Ви дійсно хочете вийти?</span>
+                <span id="quitBoxTitle">Підтвердити дію</span>
+                <span id="quitBoxText">Ви дійсно хочете вийти?</span>
     
-                <div>
-                    <button id="cancelQuitButton" class="cancel-button"><p class="cancel-text">Скасувати</p></button>
+                <div id="cancelAcceptButton">
                     <form action="{% url 'send_logout' %}" method="post" id="quitForm">
                         {% csrf_token %}
-                        <button id="continueQuitButton" class="continue-button"><p class="continue-text">Пітвердити</p></button>
+                        <button type="button" id="cancelQuitButton" class="cancel-button"><span class="cancel-text">Скасувати</span></button>
+                        <button id="continueQuitButton" class="continue-button"><span class="continue-text">Пітвердити</span></button>
                     </form>
                 </div>
             </div>

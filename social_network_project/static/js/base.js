@@ -1,5 +1,6 @@
 const quitBoxElement           = document.querySelector("#quitBox")
 const quitBoxCoverElement      = document.querySelector("#quitBoxCover")
+const overLayElement           = document.querySelector("#overlay")
 const quitFormElement          = document.querySelector("#quitForm")
 const cancelButtonElement      = document.querySelector("#cancelQuitButton")
 const continueButtonElement    = document.querySelector("#continueQuitButton")

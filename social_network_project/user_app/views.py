@@ -25,10 +25,6 @@ class AuthView(TemplateView):
         context["email"] = self.request.session.get("email")
 
         return context
-
-# class MainPageView(LoginRequiredMixin, TemplateView):
-class MainPageView(TemplateView):
-    template_name = 'user_app/main_page.html'
     
 
 class RegistrationView(CreateView):

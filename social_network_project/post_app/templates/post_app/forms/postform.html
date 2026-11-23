@@ -1,0 +1,36 @@
+{% load static %}
+
+<div id="createPostBoxCover">
+    <div id="createPostBox">
+        <form action="" method="post" enctype="multipart/form-data" id="createPostForm">
+            {% csrf_token %}
+            <button type="button" id="createPostQuitButton">X</button>
+            <input type="text" name="title" placeholder="Введіть заголовок">
+            <input type="text" name="topic" placeholder="Введіть тему">
+            <div id="createPostTagsContainer">
+                <div class="tag-element">
+                    <input type="checkbox" name="tags">
+                    <p>TagName</p>
+                </div>
+                <div id="addTagContainer">
+                    <input type="text" id="addTagInput">
+                    <button type="button" id="acceptAddTagButton">Пітвердити</button>
+                </div>
+                <button type="button" id="addTagButton">+</button>
+            </div>
+            <textarea name="description" placeholder="Введіть опис"></textarea>
+            <div id="createPostLinksContainer">
+                <p>Посилання</p>
+                <input type="url" name="links" placeholder="Введіть посилання">
+                <button type="button" id="addLinkButton">+</button>
+                <button type="button" id="removeLinkButton">x</button>
+            </div>
+            <div id="createPostImageContainer">
+                <input type="file" name="images" id="createPostImageInput" multiple accept="images/*">
+                <button type="button" id="addImageButton">Додати зображення</button>
+            </div>
+
+            <button type="submit" id="createPostButton">Створити</button>
+        </form>
+    </div>
+</div>

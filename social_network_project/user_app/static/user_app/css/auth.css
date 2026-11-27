@@ -204,3 +204,12 @@
     padding-right: 24px;
 } */
 
+#regButton, #logButton {
+    width: 430px;
+    height: 52px;
+}
+
+#verifyButton {
+    width: 450px;
+    height: 52px;
+}

@@ -1,19 +1,15 @@
 {% extends 'base.html' %}
 {% load static %}
 
-<!-- {% block user_picture %}{% endblock %} -->
-{% block user_displayname %}Lina Li{% endblock %}
-{% block user_username %}thelili{% endblock %}
-
-{% block user_subscribed %}566{% endblock %}
-{% block user_subscribers %}12.1K{% endblock %}
-{% block user_friends %}222{% endblock %}
-
-
 {% block content %}
     {% include 'post_app/forms/postform.html' %}
 {% endblock %}
 
 {% block links %}
     <link rel="stylesheet" href="{% static 'post_app/css/post.css' %}">
+{% endblock %}
+
+{% block aside %}
+    {# include 'particles/profile-aside.html' with profile=profile #}
+    {% include 'particles/profile-aside.html' %}
 {% endblock %}

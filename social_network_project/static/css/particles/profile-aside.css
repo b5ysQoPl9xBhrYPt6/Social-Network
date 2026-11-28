@@ -1,0 +1,12 @@
+#userBox {
+    width: 350px;
+    height: 271px;
+}
+#userBlock{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+}
+
+

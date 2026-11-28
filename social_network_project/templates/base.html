@@ -48,41 +48,15 @@
                 </div>
             </div>
         </header>
-        <main>
+        <main id="pageContent">
             <div id="workZone">
-                <div id="userBlock">
-                    <div id="userBox">
-                        <div id="userInfoBox">
-                            <div id="pictureBox">
-                                {% block user_picture %}{% endblock %}
-                            </div>
-    
-                            <div id="usernameBox">
-                                <span id= "name">{% block user_displayname %}{% endblock %}</span>
-                                <span id = "tag">@{% block user_username %}{% endblock %}</span>
-                            </div>
-                        </div>
-    
-                        <div id="followersBox">
-                            <div class="data data-line">
-                                <span class = 'main-span'>{% block user_subscribed %}{% endblock %}</span>
-                                <span>Дописи</span>
-                            </div>
-                            <div class="data data-line">
-                                <span class = 'main-span'>{% block user_subscribers %}{% endblock %}</span>
-                                <span>Читачі</span>
-                            </div>
-                            <div class="data">
-                                <span class = 'main-span'>{% block user_friends %}{% endblock %}</span>
-                                <span>Друзі</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <aside id="asideBlock">
+                    {% block aside %}{% endblock %}
+                </aside>
                 
-                <div id="contentBlock">
+                <main id="contentBlock">
                     {% block content %}{% endblock %}
-                </div>
+                </main>
             </div>
         </main>
 

@@ -19,20 +19,22 @@
             </div>
             <button type="button" id="addTag">+</button>
         </div>
-        <textarea name="description" placeholder="Введіть опис"></textarea>
+        <textarea name="content" placeholder="Введіть опис"></textarea>
         <div id="createPostLinksContainer" class="links-container">
             <p>Посилання</p>
             <input type="url" name="links" placeholder="Введіть посилання">
             <button type="button" id="addLink">+</button>
             <button type="button" id="removeLink" class="hidden">x</button>
         </div>
-        <div id="createPostImageContainer">
-            <input type="file" name="images" id="createPostImageInput" multiple accept="images/*">
-            <button type="button" id="addImage">Додати зображення</button>
-        </div>
+
+        <div id="createPostImageContainer" class="image-container"></div>
+        
+        <input type="file" name="images" id="imageInput" class="hidden" multiple accept="images/*">
+        <button type="button" id="addImage">Додати зображення</button>
 
         <button type="submit" id="createPostButton">Створити</button>
     </form>
 </div>
 
 <script src="{% static 'post_app/js/post.js' %}"></script>
+<link rel="stylesheet" href="{% static 'post_app/css/forms/postform.css' %}">

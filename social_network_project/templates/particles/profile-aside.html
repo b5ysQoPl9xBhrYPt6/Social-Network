@@ -1,0 +1,31 @@
+{% load static %}
+
+<div id="userBox">
+    <div id="userInfoBox">
+        <div id="pictureBox">
+            <img src="{{ profile.image }}" alt="Profile Image">
+        </div>
+
+        <div id="usernameBox">
+            <span id= "name">{{ profile.name }}</span>
+            <span id = "tag">@{{ profile.username }}</span>
+        </div>
+    </div>
+
+    <div id="followersBox">
+        <div class="data data-line">
+            <span class = 'main-span'>{{ profile.subscribed }}</span>
+            <span>Дописи</span>
+        </div>
+        <div class="data data-line">
+            <span class = 'main-span'>{{ profile.subscribers }}</span>
+            <span>Читачі</span>
+        </div>
+        <div class="data">
+            <span class = 'main-span'>{{ profile.friends }}</span>
+            <span>Друзі</span>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{% static 'css/particles/profile-aside.css' %}">

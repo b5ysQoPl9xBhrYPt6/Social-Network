@@ -18,6 +18,7 @@ class CreatePostView(LoginRequiredMixin, CreateView):
 # class CreatePostView(CreateView):
     form_class = PostForm
     http_method_names = ["post"]
+    template_name = "post_app/postform.html"
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
@@ -25,9 +26,9 @@ class CreatePostView(LoginRequiredMixin, CreateView):
         return kwargs
 
     def form_valid(self, form: PostForm):
-        # form.save()
-
+        form.save()
         return JsonResponse({"success": True})
 
     def form_invalid(self, form: PostForm):
         return JsonResponse({"success": False, "errors": form.errors})
+    

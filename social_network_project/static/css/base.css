@@ -104,13 +104,6 @@ body {
     font-family: "GT Walsheim Medium";
 }
 
-#userBlock{
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-
-}
-
 #userBox{
     display: flex;
     flex-direction: column;
@@ -183,6 +176,7 @@ body {
     font-size: 16px;
     color: #8C818D;
 }
+
 .main-span{
     font-family: 'GT Walsheim medium';
     font-size: 20px;
@@ -194,8 +188,38 @@ body {
     justify-content: center;
     align-items: center;
     margin-top: 16px;
-    /* background-color: black; */
+    gap: 7px;
 
+    max-width: 1280px;
+    width: 100dvw;
+    height: calc(100dvh - 104px);
+    padding: 0px 80px;
+}
+
+#asideBlock {
+    display: flex;
+    flex-direction: column;
+
+    width: 350px;
+    height: 100%;
+}
+
+#contentBlock {
+    display: flex;
+    flex-direction: column;
+
+    /* background-color: red; */
+
+    width: 923px;
+    height: 100%;
+
+    overflow-y: auto;
+}
+
+#pageContent {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 #quitBox {
@@ -244,6 +268,7 @@ body {
     font-size: 34px;
     font-family: 'GT Walsheim Medium'
 }
+
 #quitBoxText {
     font-size: 16px;
     font-family: 'GT Walsheim Regular'

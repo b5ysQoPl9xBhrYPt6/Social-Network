@@ -9,4 +9,60 @@
 
 }
 
+#userInfoBox{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 175px;
+    width: 350px;
+    gap: 24px;
+}
+#pictureBox{
+    width: 96px;
+    height: 96px;
+}
+#usernameBox{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    text-align: center;
+    color: #070A1C;
+}
+#usernameBox #name{
+    font-family: 'GT Walsheim Bold';
+    font-size: 24px;
+}
+#usernameBox #tag{
+    font-family: 'GT Walsheim medium';
+    font-size: 16px;
+}
+
+#followersBox {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.data-line {
+    border-right: 1px solid #8C818D;
+}
+
+.data {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 117px;
+    height: 48px;
+    gap: 7px;
+
+    font-family: 'GT Walsheim medium';
+    font-size: 16px;
+    color: #8C818D;
+}
 

@@ -112,7 +112,8 @@ sendFormAction(verifyFormElement, (data) => {
 
 sendFormAction(logFormElement, (data) => {
     if (data.success) {
-        console.log(data)
+        // console.log(data)
+        window.location.href = '/';
     } else {
         console.log(data.errors)
         

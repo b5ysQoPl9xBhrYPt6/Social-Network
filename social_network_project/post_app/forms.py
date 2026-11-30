@@ -1,5 +1,4 @@
 from io import BytesIO
-from pickletools import optimize
 
 from django.db import transaction
 
@@ -29,8 +28,8 @@ class PostForm(forms.ModelForm):
         result = []
         for tag in self.data.getlist("new_tags"):
             tag = tag.strip()
-            if len(tag) > 31:
-                raise forms.ValidationError("Тег не може бути довше 31-го символа")
+            if len(tag) > 30:
+                raise forms.ValidationError("Тег не може бути довше 30-и символів")
             if tag not in result:
                 result.append(tag)
         return result

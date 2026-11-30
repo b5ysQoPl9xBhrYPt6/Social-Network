@@ -1,0 +1,20 @@
+{% load static %}
+
+<div class="card" id="postCreationBox">
+    <div id="caption">
+        <textarea placeholder="Текст публікації"></textarea>
+    </div>
+    <div id="createPostButtonsBox">
+        <div>
+            <button class="cancel-button" id="emojiButton">
+                <img src="{% static 'post_app/img/post-button-emoji.png' %}" alt="Emoji">
+            </button>
+            <button class="continue-button" id="goToPostForm">
+                <span class="continue-text">Перейти до оформлення</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{% static 'post_app/css/particles/publicate.css' %}">
+<script src="{% static 'post_app/js/particles/publicate.js' %}"></script>

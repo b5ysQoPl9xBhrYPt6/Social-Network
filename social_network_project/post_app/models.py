@@ -2,7 +2,7 @@ from django.db import models
 from user_app.models import User
 
 class Tag(models.Model):
-    name = models.CharField(max_length = 31)
+    name = models.CharField(max_length = 30)
 
     def __str__(self) -> str:
         return f"<Tag('{self.name}')>"

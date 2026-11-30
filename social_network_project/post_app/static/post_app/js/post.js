@@ -140,8 +140,9 @@ function displayImages(){
     Array.from(listFiles.files).forEach((file, index)=>{
         const container = document.createElement("div")
         container.classList.add("image")
-
+        
         const image = document.createElement("img")
+        image.draggable = true
         image.src = URL.createObjectURL(file)
 
         const deleteBtn = document.createElement("button")
@@ -158,3 +159,45 @@ function displayImages(){
         imageContainer.appendChild(container)
     })
 }
+
+///       Image movement
+
+let draggedElement = null;
+
+imageContainer.addEventListener("dragstart", (e) => {
+    const wrapper = e.target.closest(".image");
+
+    if (!wrapper) return;
+
+    draggedElement = wrapper;
+});
+
+imageContainer.addEventListener("dragover", (e) => {
+    const wrapper = e.target.closest(".image");
+
+    if (!wrapper) return;
+
+    e.preventDefault();
+});
+
+imageContainer.addEventListener("drop", (e) => {
+    const targetElement = e.target.closest(".image");
+
+    if (!targetElement || !draggedElement) return;
+
+    e.preventDefault();
+
+    if (draggedElement === targetElement) return;
+
+    const temp = document.createElement("div");
+
+    draggedElement.before(temp);
+    targetElement.before(draggedElement);
+    temp.replaceWith(targetElement);
+
+    draggedElement = null;
+});
+
+imageContainer.addEventListener("dragend", () => {
+    draggedElement = null;
+});

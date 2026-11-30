@@ -1,6 +1,6 @@
 {% load static %}
 
-<div id="createPostBG">
+<div id="createPostBG" class="card">
     <form action="{% url 'create_post' %}" method="post" enctype="multipart/form-data" id="createPostForm">
         {% csrf_token %}
         <button type="button" id="closeCreatePostForm">X</button>
@@ -9,7 +9,7 @@
         <div id="createPostTagsContainer" class="tags-container">
             {% for tag in tags %}
                 <div class="tag-element">
-                    <input type="checkbox" name="tags" class="hidden">
+                    <input type="checkbox" name="tags" class="hidden" value="{{ tag.pk }}">
                     <p>{{ tag.name }}</p>
                 </div>
             {% endfor %}
@@ -37,4 +37,4 @@
 </div>
 
 <script src="{% static 'post_app/js/post.js' %}"></script>
-<link rel="stylesheet" href="{% static 'post_app/css/forms/postform.css' %}">
+<link rel="stylesheet" href="{% static 'post_app/css/particles/postform.css' %}">

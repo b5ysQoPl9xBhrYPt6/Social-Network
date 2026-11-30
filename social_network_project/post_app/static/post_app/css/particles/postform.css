@@ -1,0 +1,19 @@
+.image-container{
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.image-container img{
+    width: 100px;
+    height: 100px;
+}
+
+.image{
+    object-fit: contain;
+    cursor: grab;
+}
+
+.image:active{
+    cursor: grabbing;
+}

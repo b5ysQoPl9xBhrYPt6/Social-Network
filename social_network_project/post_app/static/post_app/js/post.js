@@ -1,9 +1,9 @@
-let isSending = false
+// let isSending = false
 function sendingForm(form, execute) {
     form.addEventListener('submit', async (event) => {
         event.preventDefault()
-        if (isSending == false) {
-            isSending = true
+        // if (isSending == false) {
+        //     isSending = true
             const response = await fetch(form.action, {
                 method: "POST",
                 headers: {
@@ -13,14 +13,14 @@ function sendingForm(form, execute) {
             })
             const data = await response.json()
             execute(data)
-            isSending = false
-        }
+        //     isSending = false
+        // }
     })
 }
 
 //                      Open/Close form
 
-const postForm = document.querySelector('#createPostBG');
+const postForm = document.querySelector('#postFormCover');
 const createPostButton = document.querySelector('#createPostButton');
 const closePostButton = document.querySelector('#closeCreatePostForm');
 
@@ -32,7 +32,7 @@ closePostButton.addEventListener('click',()=>{
     postForm.classList.add('hidden');
 })
 
-postForm.addEventListener('click', (event) =>{
+closePostButton.addEventListener('click', (event) =>{
     if (event.target == postForm){
         postForm.classList.add('hidden');
     }
@@ -140,9 +140,10 @@ function displayImages(){
     Array.from(listFiles.files).forEach((file, index)=>{
         const container = document.createElement("div")
         container.classList.add("image")
+        container.draggable = true
         
         const image = document.createElement("img")
-        image.draggable = true
+        image.draggable = false
         image.src = URL.createObjectURL(file)
 
         const deleteBtn = document.createElement("button")
@@ -161,39 +162,35 @@ function displayImages(){
 }
 
 ///       Image movement
-
 let draggedElement = null;
 
 imageContainer.addEventListener("dragstart", (e) => {
-    const wrapper = e.target.closest(".image");
+    const item = e.target.closest(".image");
 
-    if (!wrapper) return;
+    if (!item) return;
 
-    draggedElement = wrapper;
+    draggedElement = item;
 });
 
 imageContainer.addEventListener("dragover", (e) => {
-    const wrapper = e.target.closest(".image");
-
-    if (!wrapper) return;
-
     e.preventDefault();
 });
 
 imageContainer.addEventListener("drop", (e) => {
-    const targetElement = e.target.closest(".image");
-
-    if (!targetElement || !draggedElement) return;
-
     e.preventDefault();
 
-    if (draggedElement === targetElement) return;
+    const target = e.target.closest(".image");
 
-    const temp = document.createElement("div");
+    if (!target || !draggedElement || target === draggedElement) return;
 
-    draggedElement.before(temp);
-    targetElement.before(draggedElement);
-    temp.replaceWith(targetElement);
+    const draggedIndex = [...imageContainer.children].indexOf(draggedElement);
+    const targetIndex = [...imageContainer.children].indexOf(target);
+
+    if (draggedIndex < targetIndex) {
+        target.after(draggedElement);
+    } else {
+        target.before(draggedElement);
+    }
 
     draggedElement = null;
 });

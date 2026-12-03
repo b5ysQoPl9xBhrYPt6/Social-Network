@@ -1,40 +1,52 @@
 {% load static %}
 
-<div id="createPostBG" class="card">
-    <form action="{% url 'create_post' %}" method="post" enctype="multipart/form-data" id="createPostForm">
-        {% csrf_token %}
+<form action="{% url 'create_post' %}" method="post" enctype="multipart/form-data" id="createPostForm" class="card">
+    {% csrf_token %}
+    <div id="closeButtonAlignBox">
         <button type="button" id="closeCreatePostForm">X</button>
-        <input type="text" name="title" placeholder="Введіть заголовок" required>
-        <input type="text" name="topic" placeholder="Введіть тему" required>
-        <div id="createPostTagsContainer" class="tags-container">
-            {% for tag in tags %}
-                <div class="tag-element">
-                    <input type="checkbox" name="tags" class="hidden" value="{{ tag.pk }}">
-                    <p>{{ tag.name }}</p>
-                </div>
-            {% endfor %}
-            <div id="newTagContainer" class="hidden">
-                <input type="text" id="newTagInput">
-                <button type="button" id="acceptTag">Пітвердити</button>
+    </div>
+    <span id="creationPostUiTitle">Створення публікації</span>
+
+    <div class="input-div">
+        <label for="titleInput" class="input-label">Назва публікації</label>
+        <input type="text" name="title" placeholder="Введіть заголовок" id="titleInput" class="input" required>
+    </div>
+
+    <div class="input-div">
+        <label for="topicInput" class="input-label">Тема публікації</label>
+        <input type="text" name="topic" placeholder="Напишіть тему публікації" id="topicInput" class="input" required>
+    </div>
+
+    <div id="createPostTagsContainer" class="tags-container">
+        {% for tag in tags %}
+            <div class="tag-element">
+                <input type="checkbox" name="tags" class="hidden" value="{{ tag.pk }}">
+                <span>{{ tag.name }}</span>
             </div>
-            <button type="button" id="addTag">+</button>
+        {% endfor %}
+        <div id="newTagContainer" class="hidden">
+            <input type="text" id="newTagInput">
+            <button type="button" id="acceptTag">Пітвердити</button>
         </div>
-        <textarea name="content" placeholder="Введіть опис"></textarea>
-        <div id="createPostLinksContainer" class="links-container">
-            <p>Посилання</p>
-            <input type="url" name="links" placeholder="Введіть посилання">
-            <button type="button" id="addLink">+</button>
-            <button type="button" id="removeLink" class="hidden">x</button>
-        </div>
+        <button type="button" id="addTag">+</button>
+    </div>
 
-        <div id="createPostImageContainer" class="image-container"></div>
-        
-        <input type="file" name="images" id="imageInput" class="hidden" multiple accept="images/*">
-        <button type="button" id="addImage">Додати зображення</button>
+    <textarea name="content" placeholder="Введіть опис" id="createPostContent" class="input"></textarea>
 
-        <button type="submit" id="createPostButton">Створити</button>
-    </form>
-</div>
+    <div id="createPostLinksContainer" class="links-container">
+        <p>Посилання</p>
+        <input type="url" name="links" placeholder="Введіть посилання" class="input">
+        <button type="button" id="addLink">+</button>
+        <button type="button" id="removeLink" class="hidden">x</button>
+    </div>
+
+    <div id="createPostImageContainer" class="image-container"></div>
+    
+    <input type="file" name="images" id="imageInput" class="hidden" multiple accept="images/*">
+    <button type="button" id="addImage">Додати зображення</button>
+
+    <button type="submit" id="createPostButton">Створити</button>
+</form>
 
 <script src="{% static 'post_app/js/post.js' %}"></script>
 <link rel="stylesheet" href="{% static 'post_app/css/particles/postform.css' %}">

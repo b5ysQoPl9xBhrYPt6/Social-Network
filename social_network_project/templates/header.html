@@ -1,0 +1,35 @@
+{% load static %}
+
+
+<div id="mainHeader">
+    <img src="{% static 'img/header.png' %}" alt="Header" id="headerImage">
+    <div id="navigationBox">
+        <div id="buttonsBox">
+            <button id="mainPageButton" class="all-buttons selected-button">
+                <img src="{% static 'img/icons/main.png' %}" alt="Main">
+                <span>Головна</span>
+            </button>
+            <button id="publicationsButton" class="all-buttons">
+                <img src="{% static 'img/icons/publications.png' %}" alt="Publications">
+                <span>Мої публікації</span>
+            </button>
+            <button id="friendsButton" class="all-buttons">
+                <img src="{% static 'img/icons/friends.png' %}" alt="Friends">
+                <span>Друзі</span>
+            </button>
+            <button id="chatsButton" class="all-buttons">
+                <img src="{% static 'img/icons/chats.png' %}" alt="Chats">
+                <span>Чати</span>
+            </button>
+            <button id="settingsButton" class="all-buttons">
+                <img src="{% static 'img/icons/settings.png' %}" alt="Settings">
+                <span>Налаштування</span>
+            </button>
+        </div>
+        
+        <button id="exitButton">
+            <img src="{% static 'img/icons/exit.png' %}" alt="Exit">
+            <span>Вихід</span>
+        </button>
+    </div>
+</div>

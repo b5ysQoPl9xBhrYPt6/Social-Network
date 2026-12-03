@@ -2,17 +2,6 @@
     display: none;
 }
 
-.tag-element {
-    background-color: rgb(208, 203, 203);
-    border: 2px solid black;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.active-tag {
-    background-color: #543C52;
-}
-
 .card {
     background-color: #FFFFFF;
     border: 1px solid #CDCED2;

@@ -17,3 +17,81 @@
 .image:active{
     cursor: grabbing;
 }
+
+/* мёртвый код */
+.input-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    gap: 6px;
+}
+
+.input-label{
+    font-size: 16px;
+    font-family: 'GT Walsheim Regular';
+}
+
+.input {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    border-radius: 10px;
+    border: 1px solid #CDCED2;
+
+    padding-right: 16px;
+    padding-left: 16px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+
+    font-size: 16px;
+    font-family: 'GT Walsheim Regular';
+}
+
+#createPostContent {
+    width: 95.9%;
+    resize: none;
+}
+
+#createPostForm {
+    width: 773px;
+    height: 669px;
+}
+
+#creationPostUiTitle {
+    font-family: "GT Walsheim Medium";
+    font-size: 34px;
+}
+
+#closeButtonAlignBox {
+    display: flex;
+    justify-content: end;
+    
+    width: 100%;
+}
+
+#titleInput, #topicInput {
+    width: 343px;
+}
+
+#createPostTagsContainer {
+    display: flex;
+    flex-direction: row;
+
+    gap: 10px;
+}
+
+.tag-element {
+    padding: 6px;
+    border-radius: 6px;
+    background-color: #E9E5EE;
+    width: min-content;
+
+    cursor: pointer;
+}
+
+.active-tag {
+    background-color: #d0c5df;
+}

@@ -1,10 +1,14 @@
-const textareaElement = document.querySelector("#caption textarea")
-const goToPostFormElement = document.querySelector("#goToPostForm")
+const textareaElement          = document.querySelector("#caption textarea")
+const goToPostFormElement      = document.querySelector("#goToPostForm")
+const postFormCoverElement     = document.querySelector("#postFormCover")
+const createPostContentElement = document.querySelector("#createPostContent")
 
 
-// goToPostFormElement.addEventListener("click", () => {
-    // ...
-// })
+goToPostFormElement.addEventListener("click", () => {
+    postFormCoverElement.classList.remove("hidden")
+
+    createPostContentElement.textContent = textareaElement.textContent
+})
 
 textareaElement.addEventListener("input", () => {
     textareaElement.style.height = "auto"

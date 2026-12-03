@@ -5,8 +5,8 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from .forms import PostForm
 from .models import *
 
-class MainPageView(LoginRequiredMixin, TemplateView):
-# class MainPageView(TemplateView):
+# class MainPageView(LoginRequiredMixin, TemplateView):
+class MainPageView(TemplateView):
     template_name = 'post_app/main.html'
 
     def get_context_data(self):
@@ -14,8 +14,8 @@ class MainPageView(LoginRequiredMixin, TemplateView):
             "tags": Tag.objects.all()[:10]
         }
 
-class CreatePostView(LoginRequiredMixin, CreateView):
-# class CreatePostView(CreateView):
+# class CreatePostView(LoginRequiredMixin, CreateView):
+class CreatePostView(CreateView):
     form_class = PostForm
     http_method_names = ["post"]
     template_name = "post_app/postform.html"

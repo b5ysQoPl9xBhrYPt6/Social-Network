@@ -65,7 +65,7 @@ acceptTag.addEventListener("click", ()=>{
         newTag.classList.add("active-tag")
         newTag.innerHTML = `
             <input type="checkbox" class="hidden" value = "${newTagInput.value.trim()}"  name="new_tags" checked>
-            <p>${newTagInput.value.trim()}</p>
+            <span class="font-regular">#${newTagInput.value.trim()}</span>
         `
         newTag.addEventListener('click', ( ) =>{
             newTag.classList.toggle("active-tag")
@@ -80,25 +80,64 @@ acceptTag.addEventListener("click", ()=>{
 
 //                      URLS
 
-const addLink = document.getElementById("addLink")
+const addLink = document.querySelectorAll(".add-link")
 const removeLink = document.getElementById("removeLink")
 
-addLink.addEventListener("click", ()=>{
-    removeLink.classList.remove("hidden")
-    const newLink = document.createElement("input")
-    newLink.type = "url"
-    newLink.name = "links"
-    newLink.placeholder = "Введіть посилання"
-    
-    document.querySelector(".links-container").insertBefore(newLink, addLink)
+const urlInputContainerElement = document.querySelector("#urlInputContainer")
+
+function linkButtonEvent(buttonElement) {
+    buttonElement.addEventListener("click", () => {
+        removeLink.classList.remove("hidden")
+
+        const linkButtons = document.querySelectorAll(".add-link")
+        linkButtons.forEach((self) => {
+            self.remove()
+        })
+
+        const addButton = document.createElement("button")
+        addButton.classList.add("add-link")
+        addButton.type = "button"
+        addButton.textContent = "+"
+        linkButtonEvent(addButton)
+
+        const linkBox = document.createElement("div")
+        linkBox.classList.add("url-input-box")
+
+        const newLink = document.createElement("input")
+        newLink.type = "url"
+        newLink.name = "links"
+        newLink.placeholder = "Введіть посилання"
+        newLink.classList.add("input", "url-input")
+
+        linkBox.appendChild(newLink)
+        linkBox.appendChild(addButton)
+        urlInputContainerElement.appendChild(linkBox)
+    })
+}
+
+addLink.forEach((self) => {
+    linkButtonEvent(self)
 })
 
 removeLink.addEventListener("click", ()=>{
-    const links = document.querySelectorAll(".links-container input")
+    const links = document.querySelectorAll("#urlInputContainer .url-input-box")
+
+    const linkButtons = document.querySelectorAll(".add-link")
+    linkButtons.forEach((self) => {
+        self.remove()
+    })
+
+    const addButton = document.createElement("button")
+    addButton.classList.add("add-link")
+    addButton.type = "button"
+    addButton.textContent = "+"
+    linkButtonEvent(addButton)
+    
     if (links.length <= 2){
         removeLink.classList.add("hidden")
     }
-    links[links.length -1].remove()
+    links[links.length - 1].remove()
+    links[links.length - 2].appendChild(addButton)
 })
 
 //                      Send form

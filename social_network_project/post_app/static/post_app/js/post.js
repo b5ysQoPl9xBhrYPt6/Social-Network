@@ -46,6 +46,8 @@ const tags = document.querySelectorAll(".tag-element")
 const acceptTag = document.getElementById("acceptTag")
 const newTagInput = document.querySelector("#newTagInput")
 
+newTagContainer.style.display = 'none'
+
 tags.forEach((tag)=> {
     tag.addEventListener("click", ()=>{
         tag.classList.toggle("active-tag")
@@ -55,7 +57,7 @@ tags.forEach((tag)=> {
 
 tagAddButton.addEventListener("click", ()=>{
     tagAddButton.classList.add("hidden")
-    newTagContainer.classList.remove("hidden")
+    newTagContainer.style.display = 'flex'
 })
 
 acceptTag.addEventListener("click", ()=>{
@@ -74,7 +76,7 @@ acceptTag.addEventListener("click", ()=>{
         document.querySelector(".tags-container").insertBefore(newTag, newTagContainer)
         newTagInput.value = ''
     }
-    newTagContainer.classList.add("hidden")
+    newTagContainer.style.display = 'none'
     tagAddButton.classList.remove("hidden")
 })
 
@@ -84,6 +86,8 @@ const addLink = document.querySelectorAll(".add-link")
 const removeLink = document.getElementById("removeLink")
 
 const urlInputContainerElement = document.querySelector("#urlInputContainer")
+
+const addButtonImageResourceElement = document.querySelector("#addButtonImageResource")
 
 function linkButtonEvent(buttonElement) {
     buttonElement.addEventListener("click", () => {
@@ -96,8 +100,13 @@ function linkButtonEvent(buttonElement) {
 
         const addButton = document.createElement("button")
         addButton.classList.add("add-link")
+        addButton.classList.add("add-button")
         addButton.type = "button"
-        addButton.textContent = "+"
+
+        addButtonImageResourceElement.classList.remove("hidden")
+        addButtonImageResourceElement.classList.add("add")
+        addButton.appendChild(addButtonImageResourceElement)
+
         linkButtonEvent(addButton)
 
         const linkBox = document.createElement("div")
@@ -129,8 +138,13 @@ removeLink.addEventListener("click", ()=>{
 
     const addButton = document.createElement("button")
     addButton.classList.add("add-link")
+    addButton.classList.add("add-button")
     addButton.type = "button"
-    addButton.textContent = "+"
+    
+    addButtonImageResourceElement.classList.remove("hidden")
+    addButtonImageResourceElement.classList.add("add")
+    addButton.appendChild(addButtonImageResourceElement)
+
     linkButtonEvent(addButton)
     
     if (links.length <= 2){
@@ -186,8 +200,7 @@ function displayImages(){
         image.src = URL.createObjectURL(file)
 
         const deleteBtn = document.createElement("button")
-        deleteBtn.type = "button"
-        deleteBtn.textContent = "🗑️"
+        deleteBtn.innerHTML = "<button type = 'button' class='public-button'><img src='''{% static 'post_app/img/trashcan.png' %}''' alt='' class='public'></button>"
         deleteBtn.addEventListener("click", ()=>{
             listFiles.items.remove(index)
             imageInput.files = listFiles.files

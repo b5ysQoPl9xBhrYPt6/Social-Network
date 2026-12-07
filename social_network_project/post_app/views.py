@@ -1,21 +1,13 @@
 from django.http import JsonResponse
 from django.shortcuts import render
-from django.views.generic import CreateView, TemplateView
+from django.views.generic import CreateView, ListView, TemplateView
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.paginator import Paginator
+from django.template.loader import render_to_string
 from .forms import PostForm
 from .models import *
 
-# class MainPageView(LoginRequiredMixin, TemplateView):
-class MainPageView(TemplateView):
-    template_name = 'post_app/main.html'
-
-    def get_context_data(self):
-        return {
-            "tags": Tag.objects.all()[:10]
-        }
-
-# class CreatePostView(LoginRequiredMixin, CreateView):
-class CreatePostView(CreateView):
+class CreatePostView(LoginRequiredMixin, CreateView):
     form_class = PostForm
     http_method_names = ["post"]
     template_name = "post_app/postform.html"
@@ -31,4 +23,37 @@ class CreatePostView(CreateView):
 
     def form_invalid(self, form: PostForm):
         return JsonResponse({"success": False, "errors": form.errors})
+
+class UserPostView(TemplateView):
+    template_name = 'post_app/user_posts.html'
     
+
+class MainPageView(ListView, LoginRequiredMixin):
+    template_name = "post_app/main.html"
+    model = Post
+    context_object_name = "posts"
+    paginate_by = 3
+
+    def get_context_data(self):
+        context = super().get_context_data()
+        context['tags'] = Tag.objects.all()[:10]
+        return context
+
+    def get(self, request, *args, **kwargs):
+        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+            page_number = request.GET.get("page", 1)
+            posts = Post.objects.all()
+            paginator = Paginator(posts, self.paginate_by)
+
+            if int(page_number) > paginator.num_pages:
+                return JsonResponse({"success": False})
+
+            post_list = paginator.get_page(page_number)
+            html = render_to_string(template_name = "post_app/particles/post_list.html", context = {"posts": post_list}, request = request)
+
+            return JsonResponse({
+                "success": True,
+                "html": html
+            })
+
+        return super().get(request, *args, **kwargs)

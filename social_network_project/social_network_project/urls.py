@@ -22,7 +22,7 @@ from django.conf import settings
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('user_app.urls')),
-    path('', include('post_app.urls'))
+    path('posts/', include('post_app.urls'))
 ]
 
 if settings.DEBUG:

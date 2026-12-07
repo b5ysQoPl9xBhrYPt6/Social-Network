@@ -1,9 +1,11 @@
 {% load static %}
 
+<img src="{% static 'post_app/img/add.png' %}" class="hidden" id="addButtonImageResource">
+
 <form action="{% url 'create_post' %}" method="post" enctype="multipart/form-data" id="createPostForm">
     {% csrf_token %}
     <div id="closeButtonAlignBox" class="justify-end">
-        <button type="button" id="closeCreatePostForm">X</button>
+        <button type="button" id="closeCreatePostForm"><img src="{% static 'post_app/img/close.png' %}"></button>
     </div>
     <span id="creationPostUiTitle" class="font-medium">Створення публікації</span>
 
@@ -26,10 +28,13 @@
                 </div>
             {% endfor %}
             <div id="newTagContainer" class="hidden">
-                <input type="text" id="newTagInput">
-                <button type="button" id="acceptTag">Пітвердити</button>
+                <div id="newTagInputBox" class="tag-input">
+                    <span style="color: #543C52;">#</span>
+                    <input type="text" id="newTagInput">
+                </div>
+                <button type="button" id="acceptTag" class="add-button"><img src="{% static 'post_app/img/ok.png' %}" class = 'public'></button>
             </div>
-            <button type="button" id="addTag">+</button>
+            <button type="button" class="add-button" id="addTag"><img src="{% static 'post_app/img/add.png' %}" alt="" class="add"></button>
         </div>
     
         <textarea name="content" placeholder="Введіть опис" id="createPostContent" class="input"></textarea>
@@ -39,7 +44,7 @@
             <div id="urlInputContainer">
                 <div class="url-input-box">
                     <input type="url" name="links" placeholder="Введіть посилання" class="input url-input" id="urlInput">
-                    <button type="button" class="add-link">+</button>
+                    <button type="button" class="add-link add-button"><img src="{% static 'post_app/img/add.png' %}" alt="" class="add"></button>
                 </div>
             </div>
             <button type="button" id="removeLink" class="hidden">x</button>
@@ -49,11 +54,14 @@
         
     </div>
 
-    <div id="buttonsBox" class="justify-end">
-        <input type="file" name="images" id="imageInput" class="hidden" multiple accept="images/*">
-        <button type="button" id="addImage">Додати зображення</button>
-    
-        <button type="submit" id="createPostButton">Створити</button>
+    <input type="file" name="images" id="imageInput" class="hidden" multiple accept="images/*">
+    <div class="justify-end">
+        <div id = 'publicImagesDiv'>
+            <button type="button" id="addImage" class="public-button"><img src="{% static 'post_app/img/post-button-image.png' %}" alt="" class="public"></button>
+
+            <button type="button" id="addImage" class="public-button"><img src="{% static 'post_app/img/post-button-emoji.png' %}" alt="" class="public"></button>
+        </div>
+        <button type="submit" id="createPostButton" class="continue-button">Публікація <img src="{% static 'post_app/img/post-button-public.png' %}" alt="" class="public"></button>
     </div>
 </form>
 

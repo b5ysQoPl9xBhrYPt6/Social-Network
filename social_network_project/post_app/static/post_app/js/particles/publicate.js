@@ -7,7 +7,8 @@ const createPostContentElement = document.querySelector("#createPostContent")
 goToPostFormElement.addEventListener("click", () => {
     postFormCoverElement.classList.remove("hidden")
 
-    createPostContentElement.textContent = textareaElement.textContent
+    createPostContentElement.value = textareaElement.value
+    console.log("asdasd")
 })
 
 textareaElement.addEventListener("input", () => {

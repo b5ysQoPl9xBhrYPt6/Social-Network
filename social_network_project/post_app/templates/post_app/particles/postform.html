@@ -1,6 +1,7 @@
 {% load static %}
 
 <img src="{% static 'post_app/img/add.png' %}" class="hidden" id="addButtonImageResource">
+<img src="{% static 'post_app/img/trashcan.png' %}" class="hidden" id="removeImageResource">
 
 <form action="{% url 'create_post' %}" method="post" enctype="multipart/form-data" id="createPostForm">
     {% csrf_token %}

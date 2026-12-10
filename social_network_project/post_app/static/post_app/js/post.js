@@ -88,6 +88,7 @@ const removeLink = document.getElementById("removeLink")
 const urlInputContainerElement = document.querySelector("#urlInputContainer")
 
 const addButtonImageResourceElement = document.querySelector("#addButtonImageResource")
+const removeImageResourceElement = document.querySelector("#removeImageResource")
 
 function linkButtonEvent(buttonElement) {
     buttonElement.addEventListener("click", () => {
@@ -197,10 +198,20 @@ function displayImages(){
         
         const image = document.createElement("img")
         image.draggable = false
+        image.id = 'imgElement'
         image.src = URL.createObjectURL(file)
 
+        const removeImageResource =  document.querySelector("#removeImageResource")
+        const deleteImage = removeImageResource.cloneNode(true)
+
+        deleteImage.classList.remove('hidden')
+        deleteImage.classList.add('public')
+
         const deleteBtn = document.createElement("button")
-        deleteBtn.innerHTML = "<button type = 'button' class='public-button'><img src='''{% static 'post_app/img/trashcan.png' %}''' alt='' class='public'></button>"
+        deleteBtn.type = 'button'
+        deleteBtn.classList.add('public-button')
+        deleteBtn.id = "deleteButton"
+        deleteBtn.appendChild(deleteImage)
         deleteBtn.addEventListener("click", ()=>{
             listFiles.items.remove(index)
             imageInput.files = listFiles.files

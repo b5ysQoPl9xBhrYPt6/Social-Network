@@ -1,7 +1,10 @@
 .image-container{
     display: flex;
+    flex-wrap: wrap;
     flex-direction: row;
     gap: 5px;
+    max-height: 250px;
+    overflow-y: auto;
 }
 
 .image-container img{
@@ -211,7 +214,7 @@
     align-items: center;
     width: 40px;
     height: 40px;
-    background-color: transparent;
+    background-color: white;
     border-radius: 190px;
     border: 1px solid #543C52;
     padding: 10px;

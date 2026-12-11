@@ -110,14 +110,14 @@ header{
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 271px;
+    /* height: 271px; */
     background-color: #FFFFFF;
 
     border: 1px solid #CDCED2;
     border-radius: 10px;
 
-    padding-top: 16px;
-    padding-bottom: 16px;
+    /* padding-top: 16px;
+    padding-bottom: 16px; */
     gap: 16px;
 }
 

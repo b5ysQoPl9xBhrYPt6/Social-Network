@@ -14,6 +14,83 @@
     padding: 20px 16px;
 }
 
+.post-nav button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 8px;
+    padding: 0px;
+
+    background-color: transparent;
+    border-color: transparent;
+
+    cursor: pointer;
+}
+
+.caption-left-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.caption-right-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.post-caption-button-box {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+
+    height: 100%;
+}
+
+.interaction {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 220px;
+}
+
+.ellipsis {
+    width: 20px;
+    height: auto;
+}
+
+.caption-profile-image {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 100px;
+}
+
+.contrast {
+    color: #543C52;
+}
+
+.sign {
+    height: 50px;
+    width: auto;
+}
+
+.post-nav button img {
+    width: 20px;
+    height: auto;
+}
+
+.post-nav {
+    display: flex;
+    flex-direction: row;
+
+    gap: 24px;
+}
+
 .post {
     padding: 0px;
 }
@@ -30,6 +107,8 @@
 
     width: 100%;
     height: 327px;
+    border-radius: 16px;
+
     object-fit: cover;
     object-position: center;
 }

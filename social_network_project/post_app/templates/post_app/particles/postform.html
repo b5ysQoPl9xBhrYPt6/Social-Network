@@ -43,12 +43,13 @@
         <div id="createPostLinksContainer">
             <label for="urlInput" class="font-regular">Посилання</label>
             <div id="urlInputContainer">
-                <div class="url-input-box">
+                <div class="url-input-box" id="leadUrlInput">
                     <input type="url" name="links" placeholder="Введіть посилання" class="input url-input" id="urlInput">
-                    <button type="button" class="add-link add-button"><img src="{% static 'post_app/img/add.png' %}" alt="" class="add"></button>
+                    <button type="button" class="add-link add-button" id="addButton"><img src="{% static 'post_app/img/add.png' %}" class="add"></button>
+                    <button type="button" class="hidden font-regular" id="removeLink">x</button>
                 </div>
             </div>
-            <button type="button" id="removeLink" class="hidden">x</button>
+            <!-- <button type="button" id="removeLink" class="hidden">x</button> -->
         </div>
     
         <div id="createPostImageContainer" class="image-container"></div>

@@ -82,78 +82,107 @@ acceptTag.addEventListener("click", ()=>{
 
 //                      URLS
 
-const addLink = document.querySelectorAll(".add-link")
-const removeLink = document.getElementById("removeLink")
+const urlInputBoxElement = document.querySelector("#urlInputContainer")
+const leadUrlInputElement = document.querySelector("#leadUrlInput")
+const addButtonElement = document.querySelector("#addButton")
+const removeLinkElement = document.querySelector("#removeLink")
 
-const urlInputContainerElement = document.querySelector("#urlInputContainer")
+addButtonElement.addEventListener("click", () => {
+    const newInput = document.createElement("input")
+    newInput.type = "url"
+    newInput.name = "links"
+    newInput.placeholder = "Введіть посилання"
+    newInput.classList.add("input", "url-input")
+    
+    const newInputBox = document.createElement("div")
+    newInputBox.classList.add("url-input-box")
+    newInputBox.appendChild(newInput)
 
-const addButtonImageResourceElement = document.querySelector("#addButtonImageResource")
-const removeImageResourceElement = document.querySelector("#removeImageResource")
-
-function linkButtonEvent(buttonElement) {
-    buttonElement.addEventListener("click", () => {
-        removeLink.classList.remove("hidden")
-
-        const linkButtons = document.querySelectorAll(".add-link")
-        linkButtons.forEach((self) => {
-            self.remove()
-        })
-
-        const addButton = document.createElement("button")
-        addButton.classList.add("add-link")
-        addButton.classList.add("add-button")
-        addButton.type = "button"
-
-        addButtonImageResourceElement.classList.remove("hidden")
-        addButtonImageResourceElement.classList.add("add")
-        addButton.appendChild(addButtonImageResourceElement)
-
-        linkButtonEvent(addButton)
-
-        const linkBox = document.createElement("div")
-        linkBox.classList.add("url-input-box")
-
-        const newLink = document.createElement("input")
-        newLink.type = "url"
-        newLink.name = "links"
-        newLink.placeholder = "Введіть посилання"
-        newLink.classList.add("input", "url-input")
-
-        linkBox.appendChild(newLink)
-        linkBox.appendChild(addButton)
-        urlInputContainerElement.appendChild(linkBox)
-    })
-}
-
-addLink.forEach((self) => {
-    linkButtonEvent(self)
+    
+    urlInputBoxElement.insertBefore(newInputBox, null)
 })
 
-removeLink.addEventListener("click", ()=>{
-    const links = document.querySelectorAll("#urlInputContainer .url-input-box")
-
-    const linkButtons = document.querySelectorAll(".add-link")
-    linkButtons.forEach((self) => {
-        self.remove()
-    })
-
-    const addButton = document.createElement("button")
-    addButton.classList.add("add-link")
-    addButton.classList.add("add-button")
-    addButton.type = "button"
-    
-    addButtonImageResourceElement.classList.remove("hidden")
-    addButtonImageResourceElement.classList.add("add")
-    addButton.appendChild(addButtonImageResourceElement)
-
-    linkButtonEvent(addButton)
-    
-    if (links.length <= 2){
-        removeLink.classList.add("hidden")
-    }
-    links[links.length - 1].remove()
-    links[links.length - 2].appendChild(addButton)
+removeLinkElement.addEventListener("click", () => {
+    urlInputBoxElement.removeChild(
+        urlInputBoxElement.childNodes[
+            urlInputBoxElement.childNodes.length
+        ]
+    )
 })
+
+
+// const addLink = document.querySelectorAll(".add-link")
+// const removeLink = document.getElementById("removeLink")
+
+// const urlInputContainerElement = document.querySelector("#urlInputContainer")
+
+// const addButtonImageResourceElement = document.querySelector("#addButtonImageResource")
+// const removeImageResourceElement = document.querySelector("#removeImageResource")
+
+// function linkButtonEvent(buttonElement) {
+//     buttonElement.addEventListener("click", () => {
+//         removeLink.classList.remove("hidden")
+
+//         const linkButtons = document.querySelectorAll(".add-link")
+//         linkButtons.forEach((self) => {
+//             self.remove()
+//         })
+
+//         const addButton = document.createElement("button")
+//         addButton.classList.add("add-link")
+//         addButton.classList.add("add-button")
+//         addButton.type = "button"
+
+//         addButtonImageResourceElement.classList.remove("hidden")
+//         addButtonImageResourceElement.classList.add("add")
+//         addButton.appendChild(addButtonImageResourceElement)
+
+//         linkButtonEvent(addButton)
+
+//         const linkBox = document.createElement("div")
+//         linkBox.classList.add("url-input-box")
+
+//         const newLink = document.createElement("input")
+//         newLink.type = "url"
+//         newLink.name = "links"
+//         newLink.placeholder = "Введіть посилання"
+//         newLink.classList.add("input", "url-input")
+
+//         linkBox.appendChild(newLink)
+//         linkBox.appendChild(addButton)
+//         urlInputContainerElement.appendChild(linkBox)
+//     })
+// }
+
+// addLink.forEach((self) => {
+//     linkButtonEvent(self)
+// })
+
+// removeLink.addEventListener("click", ()=>{
+//     const links = document.querySelectorAll("#urlInputContainer .url-input-box")
+
+//     const linkButtons = document.querySelectorAll(".add-link")
+//     linkButtons.forEach((self) => {
+//         self.remove()
+//     })
+
+//     const addButton = document.createElement("button")
+//     addButton.classList.add("add-link")
+//     addButton.classList.add("add-button")
+//     addButton.type = "button"
+    
+//     addButtonImageResourceElement.classList.remove("hidden")
+//     addButtonImageResourceElement.classList.add("add")
+//     addButton.appendChild(addButtonImageResourceElement)
+
+//     linkButtonEvent(addButton)
+    
+//     if (links.length <= 2){
+//         removeLink.classList.add("hidden")
+//     }
+//     links[links.length - 1].remove()
+//     links[links.length - 2].appendChild(addButton)
+// })
 
 //                      Send form
 

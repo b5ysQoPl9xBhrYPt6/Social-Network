@@ -5,26 +5,40 @@
     <img src="{% static 'img/header.png' %}" alt="Header" id="headerImage">
     <div id="navigationBox">
         <div id="buttonsBox">
-            <button id="mainPageButton" class="all-buttons selected-button">
-                <img src="{% static 'img/icons/main.png' %}" alt="Main">
-                <span>Головна</span>
-            </button>
-            <button id="publicationsButton" class="all-buttons">
-                <img src="{% static 'img/icons/publications.png' %}" alt="Publications">
-                <span>Мої публікації</span>
-            </button>
-            <button id="friendsButton" class="all-buttons">
-                <img src="{% static 'img/icons/friends.png' %}" alt="Friends">
-                <span>Друзі</span>
-            </button>
-            <button id="chatsButton" class="all-buttons">
-                <img src="{% static 'img/icons/chats.png' %}" alt="Chats">
-                <span>Чати</span>
-            </button>
-            <button id="settingsButton" class="all-buttons">
-                <img src="{% static 'img/icons/settings.png' %}" alt="Settings">
-                <span>Налаштування</span>
-            </button>
+            <a href="{% url 'main' %}" class="header-nav">
+                <button id="mainPageButton" class="all-buttons selected-button">
+                    <img src="{% static 'img/icons/main.png' %}" alt="Main">
+                    <span>Головна</span>
+                </button>
+            </a>
+
+            <a href="{% url 'main' %}?self=true" class="header-nav">
+                <button id="publicationsButton" class="all-buttons">
+                    <img src="{% static 'img/icons/publications.png' %}" alt="Publications">
+                    <span>Мої публікації</span>
+                </button>
+            </a>
+
+            <a href="" class="header-nav">
+                <button id="friendsButton" class="all-buttons">
+                    <img src="{% static 'img/icons/friends.png' %}" alt="Friends">
+                    <span>Друзі</span>
+                </button>
+            </a>
+
+            <a href="" class="header-nav">
+                <button id="chatsButton" class="all-buttons">
+                    <img src="{% static 'img/icons/chats.png' %}" alt="Chats">
+                    <span>Чати</span>
+                </button>
+            </a>
+            
+            <a href="" class="header-nav">
+                <button id="settingsButton" class="all-buttons">
+                    <img src="{% static 'img/icons/settings.png' %}" alt="Settings">
+                    <span>Налаштування</span>
+                </button>
+            </a>
         </div>
         
         <button id="exitButton">

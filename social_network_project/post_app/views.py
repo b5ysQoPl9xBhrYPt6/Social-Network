@@ -1,11 +1,15 @@
-from django.http import JsonResponse
-from django.shortcuts import render
+from django.http import HttpRequest, JsonResponse
+from django.shortcuts import render, redirect
+from urllib.parse import urlencode
+from django.urls import reverse
+from django.views import View
 from django.views.generic import CreateView, ListView, TemplateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.paginator import Paginator
 from django.template.loader import render_to_string
 from .forms import PostForm
 from .models import *
+
 
 class CreatePostView(LoginRequiredMixin, CreateView):
     form_class = PostForm
@@ -39,12 +43,12 @@ class MainPageView(ListView, LoginRequiredMixin):
         context['tags'] = Tag.objects.all()[:10]
         return context
 
-    def get(self, request, *args, **kwargs):
+    def get(self, request:HttpRequest, *args, **kwargs):
         if request.headers.get("X-Requested-With") == "XMLHttpRequest":
             page_number = request.GET.get("page", 1)
 
-            print(request.GET.get("self"))
-            if "self" in request.GET:
+            print(request.GET)
+            if "id" in request.GET:
                 posts = Post.objects.filter(author = request.user)
                 print(posts)
             else:
@@ -60,33 +64,13 @@ class MainPageView(ListView, LoginRequiredMixin):
 
             return JsonResponse({
                 "success": True,
-                "html": html
+                "html": html,
             })
 
         return super().get(request, *args, **kwargs)
 
-class MyPostsView(ListView):
-    template_name = "post_app/user_posts.html"
-    model = Post
-    context_object_name = "posts"
-    paginate_by = 3
-
-
-    def get(self, request, *args, **kwargs):
-        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
-            page_number = request.GET.get("page", 1)
-            posts = Post.objects.filter(request.user)
-            paginator = Paginator(posts, self.paginate_by)
-
-            if int(page_number) > paginator.num_pages:
-                return JsonResponse({"success": False})
-
-            post_list = paginator.get_page(page_number)
-            html = render_to_string(template_name = "post_app/particles/post_list.html", context = {"posts": post_list}, request = request)
-
-            return JsonResponse({
-                "success": True,
-                "html": html
-            })
-
-        return super().get(request, *args, **kwargs)
+class MyPostsView(View):
+    def get(self, request: HttpRequest, *args, **kwargs):
+        url = reverse("main")
+        params = urlencode({"id": request.user.pk})
+        return redirect(f"{url}?{params}")

@@ -1,4 +1,4 @@
-let page = 1
+let page = 0
 
 const postLoaderLineElement = document.querySelector("#postLoaderLine")
 const content = document.querySelector("#contentBlock")
@@ -8,11 +8,11 @@ const url = window.location.pathname + window.location.search
 
 const observer = new IntersectionObserver(async (entries) => {
     if (entries[0].isIntersecting) {
-        alert(page)
+        // alert(page)
         page += 1
         
         const response = await fetch(
-            !(url.includes("self")) ? `/posts/?page=${page}` : `${url}&page=${page}`, {
+            !(url.includes("id")) ? `/posts/?page=${page}` : `${url}&page=${page}`, {
                 headers: {"X-Requested-With": "XMLHttpRequest"}
             }
         )

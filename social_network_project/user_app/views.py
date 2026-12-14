@@ -96,3 +96,6 @@ class CustomLoginView(LoginView):
     def form_invalid(self, form: AuthenticationForm):
         return JsonResponse({"success": False, "errors": form.errors})
 
+# class CustomLoginView(LoginView):
+
+    

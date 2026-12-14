@@ -98,16 +98,15 @@ addButtonElement.addEventListener("click", () => {
     newInputBox.classList.add("url-input-box")
     newInputBox.appendChild(newInput)
 
-    
     urlInputBoxElement.insertBefore(newInputBox, null)
+    removeLinkElement.classList.remove("hidden")
 })
 
 removeLinkElement.addEventListener("click", () => {
-    urlInputBoxElement.removeChild(
-        urlInputBoxElement.childNodes[
-            urlInputBoxElement.childNodes.length
-        ]
-    )
+    urlInputBoxElement.lastElementChild?.remove()
+    if (urlInputBoxElement.childElementCount <= 1) {
+        removeLinkElement.classList.add("hidden")
+    }
 })
 
 

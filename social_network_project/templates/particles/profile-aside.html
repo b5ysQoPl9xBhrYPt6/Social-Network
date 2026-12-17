@@ -9,7 +9,7 @@
 
         <div id="usernameBox">
             <span id= "name">{{ profile.name }}</span>
-            <span id = "tag">@{{ profile.username }}</span>
+            <span id = "tag">@{{ profile.email }}</span>
         </div>
     </div>
 
@@ -26,6 +26,12 @@
             <span class = 'main-span'>{{ profile.friends }}</span>
             <span>Друзі</span>
         </div>
+    </div>
+    <div>
+        {% if profile.sent_friendships.status == "pending" %}
+            <button> Підтвердити </button>
+            <button> Видалити </button>
+        {% endif %}
     </div>
 </div>
 

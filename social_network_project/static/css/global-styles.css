@@ -54,9 +54,7 @@
     padding-top: 10px;
     padding-left: 24px;
     padding-right: 24px;
-}
 
-.continue-button:hover {
     cursor: pointer;
 }
 
@@ -74,7 +72,10 @@
     padding-top: 10px;
     padding-left: 24px;
     padding-right: 24px;
+
+    cursor: pointer;
 }
+
 .cancel-button span{
     color: #543C52;
 }
@@ -104,4 +105,11 @@
 
     background-color: rgba(0, 0, 0, 0.6);
     z-index: 1000;
+}
+
+.card {
+    background-color: #FFFFFF;
+    border: 1px solid #CDCED2;
+    border-radius: 10px;
+    padding: 16px;
 }

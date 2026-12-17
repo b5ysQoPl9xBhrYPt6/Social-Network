@@ -56,3 +56,15 @@ class LoginForm(AuthenticationForm):
         widget = forms.PasswordInput(attrs = {"placeholder": "Пароль"}),
         label = "Пароль"
     )
+
+class FriendActionForm(forms.Form):
+    id = forms.ModelChoiceField(
+        queryset = User.objects.all()
+    )
+    type = forms.ChoiceField(choices = [
+        ("add", "add"),
+        ("accept", "accept"),
+        ('reject', "reject"),
+        ('ignore', "ignore"),
+        ('remove', "remove")
+    ])

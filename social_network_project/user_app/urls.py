@@ -6,5 +6,7 @@ urlpatterns = [
     path('send_reg/', RegistrationView.as_view(), name = 'send_reg'),
     path('send_verify_code/', VerifyCodeView.as_view(), name = 'send_verify_code'),
     path('send_login/', CustomLoginView.as_view(), name = 'send_login'),
-    path('send_logout/', LogoutView.as_view(), name = 'send_logout')
+    path('send_logout/', LogoutView.as_view(), name = 'send_logout'),
+    path('friends/', FriendsView.as_view(), name = 'friends'),
+    path('friends/action/', FriendActionView.as_view(), name = 'friend_action'),
 ]

@@ -33,7 +33,7 @@ class UserPostView(TemplateView):
     
 
 class MainPageView(ListView, LoginRequiredMixin):
-    template_name = "post_app/main.html"
+    template_name = "post_app/profile.html"
     model = Post
     context_object_name = "posts"
     paginate_by = 3
@@ -41,6 +41,13 @@ class MainPageView(ListView, LoginRequiredMixin):
     def get_context_data(self):
         context = super().get_context_data()
         context['tags'] = Tag.objects.all()[:10]
+
+        id = self.request.GET.get("id")
+        if id != None:
+            context['profile'] = User.objects.get(pk = id)
+        else:
+            context['profile'] = self.request.user
+        
         return context
 
     def get(self, request:HttpRequest, *args, **kwargs):
@@ -74,3 +81,17 @@ class MyPostsView(View):
         url = reverse("main")
         params = urlencode({"id": request.user.pk})
         return redirect(f"{url}?{params}")
+
+class ProfileView(MainPageView):
+    template_name = "post_app/profile.html"
+    
+    def get_queryset(self):
+        author = User.objects.filter(id = self.request.get('profile_id')).first()
+        return Post.objects.filter(author=author).order_by("id")
+
+    def get_context_data(self):
+        context =  super().get_context_data()
+        author = User.objects.filter(id = self.kwargs.get('profile_id')).first()
+        context["profile"] = author
+        context["friend_status"] = get_friend_status(self.request.user, author)
+        return context

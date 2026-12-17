@@ -1,0 +1,39 @@
+{% load static %}
+
+{% for profile in profiles %}
+    <div class="profile-box card user" data-id = "{{ prodile.id }}">
+        <div class="user-content">
+            <!-- img -->
+
+            <div class="username-box">
+                <span class="font-bold">Display Name</span>
+                <span class="font-regular">@{{ profile.email }}</span>
+            </div>
+        </div>
+
+        <div class="buttons">
+            {% if section == "friends" %}
+                <button class="font-regular continue-button">
+                    <span>Повідомлення</span>
+                </button>
+                <button class="font-regular cancel-button delete-button" data-type="remove">
+                    <span>Видалити</span>
+                </button>
+            {% elif section == "requests" %}
+                <button class="font-regular continue-button">
+                    <span>Пітвердити</span>
+                </button>
+                <button class="font-regular cancel-button delete-button" data-type="reject">
+                    <span>Видалити</span>
+                </button>
+            {% elif section == "recommendations" %}
+                <button class="font-regular continue-button">
+                    <span>Додати</span>
+                </button>
+                <button class="font-regular cancel-button delete-button" data-type="ignore">
+                    <span>Видалити</span>
+                </button>
+            {% endif %}
+        </div>
+    </div>
+{% endfor %}

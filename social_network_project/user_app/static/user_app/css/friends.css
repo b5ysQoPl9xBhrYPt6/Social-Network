@@ -1,0 +1,66 @@
+#sections {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.title {
+    font-size: 16px;
+}
+
+.open-section-button {
+    background-color: transparent;
+    border-color: transparent;
+    color: #543C52;
+    cursor: pointer;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+    gap: 16px;
+}
+
+.user-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.profile-box {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding-top: 16px;
+    padding-bottom: 16px;
+
+    /* width: min-content; */
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.user-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 8px;
+}
+
+.username-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+}

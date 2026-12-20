@@ -9,6 +9,7 @@ from django.core.paginator import Paginator
 from django.template.loader import render_to_string
 from .forms import PostForm
 from .models import *
+from user_app.utils.get_friend_sections import get_friend_status
 
 
 class CreatePostView(LoginRequiredMixin, CreateView):
@@ -42,11 +43,15 @@ class MainPageView(ListView, LoginRequiredMixin):
         context = super().get_context_data()
         context['tags'] = Tag.objects.all()[:10]
 
-        id = self.request.GET.get("id")
-        if id != None:
-            context['profile'] = User.objects.get(pk = id)
+        profile_id = self.request.GET.get("id")
+
+        if profile_id:
+            profile = User.objects.get(pk=profile_id)
         else:
-            context['profile'] = self.request.user
+            profile = self.request.user
+
+        context['profile'] = profile
+        context['friend_status'] = get_friend_status(self.request.user, profile)
         
         return context
 
@@ -81,17 +86,3 @@ class MyPostsView(View):
         url = reverse("main")
         params = urlencode({"id": request.user.pk})
         return redirect(f"{url}?{params}")
-
-class ProfileView(MainPageView):
-    template_name = "post_app/profile.html"
-    
-    def get_queryset(self):
-        author = User.objects.filter(id = self.request.get('profile_id')).first()
-        return Post.objects.filter(author=author).order_by("id")
-
-    def get_context_data(self):
-        context =  super().get_context_data()
-        author = User.objects.filter(id = self.kwargs.get('profile_id')).first()
-        context["profile"] = author
-        context["friend_status"] = get_friend_status(self.request.user, author)
-        return context

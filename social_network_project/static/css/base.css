@@ -41,6 +41,10 @@ header{
     gap: 24px;
 }
 
+.active-link{
+    background-color: #E9E5EE;
+}
+
 #buttonsBox {
     display: flex;
     flex-direction: row;

@@ -1,4 +1,5 @@
 from django.urls import path
+from .views.friends import *
 from .views import *
 
 urlpatterns = [
@@ -9,4 +10,6 @@ urlpatterns = [
     path('send_logout/', LogoutView.as_view(), name = 'send_logout'),
     path('friends/', FriendsView.as_view(), name = 'friends'),
     path('friends/action/', FriendActionView.as_view(), name = 'friend_action'),
+    path('friends/get/', GetFriendSectionView.as_view(), name = 'friend_get'),
+
 ]

@@ -27,12 +27,31 @@
             <span>Друзі</span>
         </div>
     </div>
-    <div>
-        {% if profile.sent_friendships.status == "pending" %}
-            <button> Підтвердити </button>
-            <button> Видалити </button>
-        {% endif %}
-    </div>
+    {% if friend_status and friend_status != "self" %}
+        {{ friend_status }}
+        <div id="buttons">
+            {% if friend_status == "recommendation" %}
+                <form action="{% url 'friend_action' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="id" value="{{ profile.id }}">
+                    <input type="hidden" name="type" value="add">
+                    <button>Додати</button>
+                </form>
+            {% elif friend_status == "friend" %}
+                <button>Повідомлення</button>
+            {% elif friend_status == "outgoing_request" %}
+                <button data-type="remove" class="delete-button">Видалити</button>
+            {% elif friend_status == "incoming_request" %}
+                <form action="{% url 'friend_action' %}" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="id" value="{{ profile.id }}">
+                    <input type="hidden" name="type" value="accept">
+                    <button>Пітвердити</button>
+                </form>
+                <button data-type="reject" class="delete-button">Відхилити</button>
+            {% endif %}
+        </div>
+    {% endif %}
 </div>
 
 <link rel="stylesheet" href="{% static 'css/particles/profile-aside.css' %}">

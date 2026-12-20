@@ -1,7 +1,7 @@
 {% load static %}
 
 {% for profile in profiles %}
-    <div class="profile-box card user" data-id = "{{ prodile.id }}">
+    <div class="profile-box card user" data-id = "{{ profile.id }}">
         <div class="user-content">
             <!-- img -->
 
@@ -20,16 +20,20 @@
                     <span>Видалити</span>
                 </button>
             {% elif section == "requests" %}
-                <button class="font-regular continue-button">
-                    <span>Пітвердити</span>
-                </button>
+                <a href="{% url 'main' %}?id={{ profile.id }}">
+                    <button class="font-regular continue-button">
+                        <span>Пітвердити</span>
+                    </button>
+                </a>
                 <button class="font-regular cancel-button delete-button" data-type="reject">
                     <span>Видалити</span>
                 </button>
             {% elif section == "recommendations" %}
-                <button class="font-regular continue-button">
-                    <span>Додати</span>
-                </button>
+                <a href="{% url 'main' %}?id={{ profile.id }}">
+                    <button class="font-regular continue-button">
+                        <span>Додати</span>
+                    </button>
+                </a>
                 <button class="font-regular cancel-button delete-button" data-type="ignore">
                     <span>Видалити</span>
                 </button>

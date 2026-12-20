@@ -5,21 +5,21 @@
     <img src="{% static 'img/header.png' %}" alt="Header" id="headerImage">
     <div id="navigationBox">
         <div id="buttonsBox">
-            <a href="{% url 'main' %}" class="header-nav">
+            <a href="{% url 'main' %}" class = 'header-nav {% if request.resolver_match.url_name == "main" %}active-link{% endif %}'>
                 <button id="mainPageButton" class="all-buttons selected-button">
                     <img src="{% static 'img/icons/main.png' %}" alt="Main">
                     <span>Головна</span>
                 </button>
             </a>
 
-            <a href="{% url 'my_posts' %}" class="header-nav">
+            <a href="{% url 'my_posts' %}" class = 'header-nav {% if request.resolver_match.url_name == "my_posts" %}active-link{% endif %}'>
                 <button id="publicationsButton" class="all-buttons">
                     <img src="{% static 'img/icons/publications.png' %}" alt="Publications">
                     <span>Мої публікації</span>
                 </button>
             </a>
 
-            <a href="{% url 'friends' %}" class="header-nav">  
+            <a href="{% url 'friends' %}" class = 'header-nav {% if request.resolver_match.url_name == "friends" %}active-link{% endif %}'>  
                 <button id="friendsButton" class="all-buttons">
                     <img src="{% static 'img/icons/friends.png' %}" alt="Friends">
                     <span>Друзі</span>

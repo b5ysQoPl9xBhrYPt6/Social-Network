@@ -4,7 +4,7 @@ const removeInputId = document.querySelector("#removeInputId")
 const removeInputType = document.querySelector("#removeInputType")
 
 function createDeleteButtonEvent(){
-    const deleteButtons = document.querySelectorAll(".delete-user")
+    const deleteButtons = document.querySelectorAll(".delete-button")
     deleteButtons.forEach((btn)=>{
         if (btn.dataset.hasEvent != "True"){
             btn.addEventListener("click", ()=>{
@@ -20,7 +20,7 @@ function createDeleteButtonEvent(){
 createDeleteButtonEvent()
 
 resetFriendBtn.addEventListener("click", ()=>{
-    removeFriendModal.classList.add('hidden')
+    removeFriendModal.setAttribute("style", "display: none;")
 })
 
 removeFriendModal.addEventListener("click", (event)=>{

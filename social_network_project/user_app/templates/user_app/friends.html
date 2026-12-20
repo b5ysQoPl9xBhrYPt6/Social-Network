@@ -2,20 +2,7 @@
 {% load static %}
 
 {% block content %}
-    <div id="sections">
-        {% for key, section in sections.items %}
-            <section class="card section">
-                <div style="display: flex; justify-content: space-between;">
-                    <span class="font-regular title">{{ section.title }}</span>
-                    <button type="button" class="open-section-button" data-section-link="{{ key }}">Дивитись всі</button>
-                </div>
-                <div class="user-container" data-home-section="{{ key }}">
-                    {% include "user_app/particles/card-list.html" with profiles=section.users section=key %}
-                </div>
-            </section>
-        {% endfor %}
-    </div>
-
+    {% include "user_app/particles/section.html" %}
     {% include 'user_app/particles/remove_modal.html' %}
 {% endblock %}
 
@@ -28,6 +15,6 @@
 {% endblock %}
 
 {% block scripts %}
-    <script src="{% static 'user_app/js/friends.js' %}"></script>
     <script src="{% static 'user_app/js/delete-friends.js' %}"></script>
+    <script src="{% static 'user_app/js/friends.js' %}"></script>
 {% endblock %}

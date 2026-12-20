@@ -64,3 +64,9 @@
 
     gap: 10px;
 }
+
+#friendsLoadLine {
+    background-color: red;
+    width: 100%;
+    height: 10px;
+}

@@ -8,47 +8,56 @@
         </div>
 
         <div id="usernameBox">
-            <span id= "name">{{ profile.name }}</span>
-            <span id = "tag">@{{ profile.email }}</span>
+            <span id= "name" class="font-bold">{{ profile.name }}Display Name</span>
+            <span id = "tag" class="font-regular">@{{ profile.email }}</span>
         </div>
     </div>
 
     <div id="followersBox">
         <div class="data data-line">
-            <span class = 'main-span'>{{ profile.subscribed }}</span>
-            <span>Дописи</span>
+            <span class = 'main-span font-bold'>{{ profile.subscribed }}11</span>
+            <span class="font-regular category">Дописи</span>
         </div>
         <div class="data data-line">
-            <span class = 'main-span'>{{ profile.subscribers }}</span>
-            <span>Читачі</span>
+            <span class = 'main-span font-bold'>{{ profile.subscribers }}11</span>
+            <span class="font-regular category">Читачі</span>
         </div>
         <div class="data">
-            <span class = 'main-span'>{{ profile.friends }}</span>
-            <span>Друзі</span>
+            <span class = 'main-span font-bold'>{{ profile.friends }}11</span>
+            <span class="font-regular category">Друзі</span>
         </div>
     </div>
     {% if friend_status and friend_status != "self" %}
-        {{ friend_status }}
         <div id="buttons">
             {% if friend_status == "recommendation" %}
                 <form action="{% url 'friend_action' %}" method="post">
                     {% csrf_token %}
                     <input type="hidden" name="id" value="{{ profile.id }}">
                     <input type="hidden" name="type" value="add">
-                    <button>Додати</button>
+                    <button class="continue-button">
+                        <span class="continue-text">Додати</span>
+                    </button>
                 </form>
             {% elif friend_status == "friend" %}
-                <button>Повідомлення</button>
+                <button class="continue-button">
+                    <span class="continue-text">Повідомлення</span>
+                </button>
             {% elif friend_status == "outgoing_request" %}
-                <button data-type="remove" class="delete-button">Видалити</button>
+                <button data-type="remove" class="delete-button" class="cancel-button">
+                    <span class="cancel-text">Видалити</span>
+                </button>
             {% elif friend_status == "incoming_request" %}
                 <form action="{% url 'friend_action' %}" method="post">
                     {% csrf_token %}
                     <input type="hidden" name="id" value="{{ profile.id }}">
                     <input type="hidden" name="type" value="accept">
-                    <button>Пітвердити</button>
+                    <button class="continue-button">
+                        <span class="continue-text">Пітвердити</span>
+                    </button>
                 </form>
-                <button data-type="reject" class="delete-button">Відхилити</button>
+                <button data-type="reject" class="delete-button cancel-button">
+                    <span class="cancel-text">Відхилити</span>
+                </button>
             {% endif %}
         </div>
     {% endif %}

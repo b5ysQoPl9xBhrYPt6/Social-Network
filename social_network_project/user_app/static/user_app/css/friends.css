@@ -8,11 +8,22 @@
     font-size: 16px;
 }
 
+#friendsBackHome {
+    background-color: transparent;
+    border-color: transparent;
+    color: #543C52;
+    cursor: pointer;
+
+    font-size: 16px;
+}
+
 .open-section-button {
     background-color: transparent;
     border-color: transparent;
     color: #543C52;
     cursor: pointer;
+
+    font-size: 16px;
 }
 
 .buttons {
@@ -26,6 +37,7 @@
 .user-content {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 24px;
 }
 
@@ -66,7 +78,55 @@
 }
 
 #friendsLoadLine {
-    background-color: red;
+    /* background-color: red; */
     width: 100%;
     height: 10px;
+}
+
+.thumb {
+    width: 96px;
+    height: 96px;
+    border-radius: 100px;
+}
+
+#goHome {
+    background-color: transparent;
+    border-color: transparent;
+    text-decoration: underline;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#friendsSectionList {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 8px;
+}
+
+#removeUserModal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 44px;
+    gap: 36px;
+    border-radius: 20px;
+}
+
+#captionText {
+    font-size: 34px;
+}
+
+#actionText {
+    font-size: 16px;
+}
+
+#buttonsBox {
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+
+    min-width: 400px;
 }

@@ -43,6 +43,7 @@ header{
 
 .active-link{
     background-color: #E9E5EE;
+    border-radius: 3px;
 }
 
 #buttonsBox {
@@ -71,10 +72,6 @@ header{
 
 .header-nav {
     text-decoration: none;
-}
-
-.selected-button {
-    background-color: #E9E5EE;
 }
 
 .all-buttons img {

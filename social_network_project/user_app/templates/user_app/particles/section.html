@@ -3,7 +3,7 @@
         <section class="card section">
             <div style="display: flex; justify-content: space-between;">
                 <span class="font-regular title">{{ section.title }}</span>
-                <button type="button" class="open-section-button" data-section-link="{{ key }}">Дивитись всі</button>
+                <button type="button" class="open-section-button font-regular" data-section-link="{{ key }}">Дивитись всі</button>
             </div>
             <div class="user-container" data-home-section="{{ key }}">
                 {% include "user_app/particles/card-list.html" with profiles=section.users section=key %}
@@ -13,8 +13,14 @@
 </div>
 
 <div id = "friendsSection" style="display: none">
-    <h1 id="fiendsSectionTitle"></h1>
-    <button id = 'friendsBackHome'>Повернутись на головну</button>
-    <div id = "friendsSectionList"></div>
-    <div id = "friendsLoadLine"></div>
+    <section class="card section">
+        <div style="display: flex; justify-content: space-between;">
+            <span id="fiendsSectionTitle" class="font-regular"></span>
+            <button id = 'friendsBackHome' class="font-regular">Повернутись на головну</button>
+        </div>
+        <div>
+            <div id = "friendsSectionList"></div>
+            <div id = "friendsLoadLine"></div>
+        </div>
+    </section>
 </div>

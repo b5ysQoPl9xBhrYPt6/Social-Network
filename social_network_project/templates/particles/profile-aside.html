@@ -35,16 +35,16 @@
                     <input type="hidden" name="id" value="{{ profile.id }}">
                     <input type="hidden" name="type" value="add">
                     <button class="continue-button">
-                        <span class="continue-text">Додати</span>
+                        Додати
                     </button>
                 </form>
             {% elif friend_status == "friend" %}
                 <button class="continue-button">
-                    <span class="continue-text">Повідомлення</span>
+                    Повідомлення
                 </button>
             {% elif friend_status == "outgoing_request" %}
-                <button data-type="remove" class="delete-button" class="cancel-button">
-                    <span class="cancel-text">Видалити</span>
+                <button data-type="remove" class="delete-button cancel-button">
+                    Видалити
                 </button>
             {% elif friend_status == "incoming_request" %}
                 <form action="{% url 'friend_action' %}" method="post">
@@ -52,11 +52,11 @@
                     <input type="hidden" name="id" value="{{ profile.id }}">
                     <input type="hidden" name="type" value="accept">
                     <button class="continue-button">
-                        <span class="continue-text">Пітвердити</span>
+                        Пітвердити
                     </button>
                 </form>
                 <button data-type="reject" class="delete-button cancel-button">
-                    <span class="cancel-text">Відхилити</span>
+                    Відхилити
                 </button>
             {% endif %}
         </div>

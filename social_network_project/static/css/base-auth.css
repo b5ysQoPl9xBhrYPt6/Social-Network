@@ -29,41 +29,9 @@ body {
     
 }
 
-.input-div {
-    display: flex;
-    flex-direction: column;
-    justify-content: start;
-    gap: 6px;
-}
-
-.input-label{
-    font-size: 16px;
-    font-family: 'GT Walsheim Regular';
-}
-
 .input {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 10px;
-    border-radius: 10px;
-    border: 1px solid #CDCED2;
     width: 399px;
-    height: 42px;
-    padding-right: 16px;
-    padding-left: 16px;
-    font-size: 16px;
-    font-family: 'GT Walsheim Regular';
 }
-
-.input-wrapper {
-    position: relative;
-    display: inline-block;
-}
-
-/* .input-wrapper input {
-    box-sizing: border-box;
-} */
 
 .eye-icon{
     width: 20px;
@@ -94,5 +62,8 @@ body {
     text-align: center;
     color: #543C52;
     text-decoration: none;
-    
+}
+
+label {
+    font-family: "GT Walsheim Regular";
 }

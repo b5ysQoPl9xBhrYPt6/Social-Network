@@ -61,11 +61,11 @@ class GetFriendSectionView(View):
 
             users = []
             if section_name == "requests":
-                users = get_friend_requests(request.user)
+                users = get_friend_requests(request.user).order_by("id")
             elif section_name == "recommendations":
-                users = get_friend_recommendations(request.user)
+                users = get_friend_recommendations(request.user).order_by("id")
             elif section_name == "friends":
-                users = get_friends(request.user)
+                users = get_friends(request.user).order_by("id")
             else:
                 return JsonResponse({"success": False, "has_next": False, "error": "section_name"})
 

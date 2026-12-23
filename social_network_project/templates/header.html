@@ -6,7 +6,7 @@
     <div id="navigationBox">
         <div id="buttonsBox">
             <a href="{% url 'main' %}" class = 'header-nav {% if request.resolver_match.url_name == "main" and not request.GET.id %}active-link{% endif %}'>
-                <button id="mainPageButton" class="all-buttons all-buttons">
+                <button id="mainPageButton" class="all-buttons">
                     <img src="{% static 'img/icons/main.png' %}" alt="Main">
                     <span>Головна</span>
                 </button>

@@ -35,13 +35,12 @@
     display: none;
 }
 
-.continue-button{
+.continue-button {
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     
-
     background-color: #543C52;
     border-radius: 100px;
     border: 0px;
@@ -58,7 +57,7 @@
     cursor: pointer;
 }
 
-.cancel-button{
+.cancel-button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -76,18 +75,8 @@
     cursor: pointer;
 }
 
-.cancel-button span{
+.cancel-button {
     color: #543C52;
-}
-
-.cancel-text {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    
-    font-size: 14px;
-    color: #FFFFFF;
-
     font-family: 'GT Walsheim Regular';
 }
 
@@ -112,4 +101,39 @@
     border: 1px solid #CDCED2;
     border-radius: 10px;
     padding: 16px;
+}
+
+.input-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    gap: 6px;
+}
+
+.input-label {
+    font-size: 16px;
+}
+
+.input {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    border-radius: 10px;
+    border: 1px solid #CDCED2;
+
+    padding-right: 16px;
+    padding-left: 16px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    font-size: 16px;
+    font-family: 'GT Walsheim Regular';
+}
+
+.input-wrapper {
+    position: relative;
+    display: inline-block;
 }

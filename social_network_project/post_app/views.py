@@ -61,7 +61,7 @@ class MainPageView(ListView, LoginRequiredMixin):
 
             print(request.GET)
             if "id" in request.GET:
-                posts = Post.objects.filter(author = request.user)
+                posts = Post.objects.filter(author = request.user).order_by("id")
                 print(posts)
             else:
                 posts = Post.objects.all()

@@ -112,8 +112,7 @@ sendFormAction(verifyFormElement, (data) => {
 
 sendFormAction(logFormElement, (data) => {
     if (data.success) {
-        // console.log(data)
-        window.location.href = '/';
+        window.location.href = '/posts/';
     } else {
         console.log(data.errors)
         

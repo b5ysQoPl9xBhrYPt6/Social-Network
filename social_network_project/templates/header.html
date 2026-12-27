@@ -33,7 +33,7 @@
                 </button>
             </a>
             
-            <a href="" class="header-nav">
+            <a href="{% url 'settings' %}" class = 'header-nav {% if request.resolver_match.url_name == "settings" %}active-link{% endif %}'>
                 <button id="settingsButton" class="all-buttons">
                     <img src="{% static 'img/icons/settings.png' %}" alt="Settings">
                     <span>Налаштування</span>

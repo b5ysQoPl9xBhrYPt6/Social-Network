@@ -1,11 +1,30 @@
 {% load static %}
-<div>
-    <p></p>
-    <button class = 'edit-btn' id = 'editMainInfoButton'> </button>
-    <p></p>
-    <input type="text" name="firs_tname" placeholder = "" required>
-    <p></p>
-    <input type="text" name="last_tname" placeholder = "" required>
-    <p></p>
-    <input type="text" name="" placeholder = "" required>
-</div>
+
+<form method="post" class="container-form" id="imageForm" enctype="multipart/form-data" action = "{% url 'update_profile_image' %}">
+    {% csrf_token %}
+    <div id="editButtonsDiv">
+        <span class = 'simple-text-m'>Картка профілю</span>
+        <div id="saveCancelButtonsDiv">
+            <button type="submit" class = 'save-btn show-edit change-button simple-text-m' id="saveImageButton">Зберегти</button>
+            <button type="button" class = 'cancel-btn show-edit change-button simple-text-m' id="cancelImageButton">Скасувати</button>
+        </div>
+        <button type="button" class = 'edit-btn show-view change-button simple-text-m' id="editImageButton"><img src="{% static 'profile_app/img/pen.png' %}" id ='pen' alt=""> Редагувати інформацію</button>
+    </div>
+    <div id="infoChangeDiv">
+        {% if user.profile.avatar %}
+            <img id="avatarImg" data-original-src="{{ user.profile.avatar.url }}" src="{{ user.profile.avatar.url }}" alt="">
+        {% else %}
+            <img id="avatarImg" data-original-src="{% static 'profile_app/img/avatar.png' %}" src="{% static 'profile_app/img/avatar.png' %}" alt="">
+        {% endif %}
+        <div class = "show-edit">
+            <button type="button" id="addAvatarButton" class="simple-text-m">+ Додайте фото</button>
+            <input style="display:none" type="file" id="addAvatarInput" name = "avatar" accept="image/*">
+        </div>
+        <span>{{user.first_name}} {{user.last_name}}</span>
+        <span class = "show-view simple-text-m" id="username">@{{user.username}}</span>
+        <div class = "show-edit" id="nameInput">
+            <span class="simple-text-r">Ім’я користувача</span>
+            <input type = "text" id="usernameInput" class="input" name = "username" value = "{{user.username}}" data-original-value='{{user.username}}' >
+        </div>
+    </div>
+</form>

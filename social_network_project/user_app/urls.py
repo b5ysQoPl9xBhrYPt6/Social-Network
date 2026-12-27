@@ -11,5 +11,5 @@ urlpatterns = [
     path('friends/', FriendsView.as_view(), name = 'friends'),
     path('friends/action/', FriendActionView.as_view(), name = 'friend_action'),
     path('friends/get/', GetFriendSectionView.as_view(), name = 'friend_get'),
-
+    path('send_first_login/', FirstLoginFormView.as_view(), name = 'send_first_login')
 ]

@@ -43,6 +43,12 @@
             </div>
         </div>
 
+        {% if not user.username %}
+            <div id="firstLoginBoxCover" class="overlay">
+                {% include 'particles/first-login.html' %}
+            </div>
+        {% endif %}
+
         <script src="{% static 'js/base.js' %}"></script>
         {% block scripts %}{% endblock %}
     </body>

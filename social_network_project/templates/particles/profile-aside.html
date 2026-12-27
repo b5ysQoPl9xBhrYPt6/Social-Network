@@ -3,13 +3,13 @@
 <div id="userBox">
     <div id="userInfoBox">
         <div id="pictureBox">
-            <!-- <img src="{{ profile.image }}" alt="Profile Image"> -->
-             <div class="profile-image" style="background-color: black;"></div>
+            <img src="{% static 'profile_app/img/avatar.png' %}" class="profile-image">
+             <!-- <div class="profile-image" style="background-color: black;"></div> -->
         </div>
 
         <div id="usernameBox">
-            <span id= "name" class="font-bold">{{ profile.name }}Display Name</span>
-            <span id = "tag" class="font-regular">@{{ profile.email }}</span>
+            <span id= "name" class="font-bold">{{ profile.profile.pseudonym }}</span>
+            <span id = "tag" class="font-regular">@{{ profile.username }}</span>
         </div>
     </div>
 

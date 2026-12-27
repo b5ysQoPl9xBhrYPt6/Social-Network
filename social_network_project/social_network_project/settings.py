@@ -40,7 +40,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'user_app',
-    'post_app'
+    'post_app',
+    'profile_app'
 ]
 
 MIDDLEWARE = [

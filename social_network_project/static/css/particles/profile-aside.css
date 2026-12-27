@@ -31,13 +31,6 @@
     color: #8C818D;
 }
 
-.profile-image {
-    width: 96px;
-    height: 96px;
-
-    border-radius: 100px;
-}
-
 #userInfoBox {
     display: flex;
     flex-direction: column;

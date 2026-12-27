@@ -51,7 +51,7 @@ class FriendsView(LoginRequiredMixin, TemplateView):
         }
         return context
 
-class GetFriendSectionView(View):
+class GetFriendSectionView(LoginRequiredMixin, View):
     paginate_by = 5
 
     def get(self, request: HttpRequest):

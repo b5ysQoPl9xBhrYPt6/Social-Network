@@ -1,0 +1,84 @@
+#imageForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+
+    width: 96%;
+
+    gap: 16px;
+    border-radius: 10px;
+    border: 1px solid #CDCED2;
+    background-color: white;
+}
+
+#editButtonsDiv {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    gap: 16px;
+}
+
+#pen {
+    height: 20px;
+}
+
+.change-button{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+
+    gap: 10px;
+    border-radius: 190px;
+    border: 1px solid #543C52;
+    background-color: white;
+    
+    color: #543C52;
+    font-size: 14px;
+}
+
+.change-button:hover {
+    cursor: pointer;
+}
+
+#saveCancelButtonsDiv {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+}
+
+#infoChangeDiv{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    gap: 24px;
+}
+
+#avatarImg {
+    height: 100px;
+    border-radius: 190px;
+}
+
+#addAvatarButton{
+    background-color: transparent;
+    color: #543C52;
+    border: transparent;
+}
+
+#nameInput {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+

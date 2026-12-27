@@ -30,7 +30,7 @@ class UserManager(BaseUserManager):
     
 class User(AbstractUser):   
     username = models.CharField(
-        max_length = 244,
+        max_length = 30,
         unique= True,
         null = True,
         blank = True

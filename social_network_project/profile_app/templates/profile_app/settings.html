@@ -1,13 +1,24 @@
 {% extends "base.html"%}
 {% load static %}
 
+{% block links %}
+    <link rel = "stylesheet" href="{% static 'profile_app/css/settings.css'%}">
+    <link rel = "stylesheet" href="{% static 'profile_app/css/particles/personal_data.css'%}">
+    <link rel = "stylesheet" href="{% static 'profile_app/css/particles/profile_main_info.css'%}">
+    <link rel = "stylesheet" href="{% static 'profile_app/css/particles/profile_signature.css'%}">
+{% endblock %}
+
 {% block content %}
-    {% include "profile_app/particles/profile_image.html" %}
+    {% include "profile_app/particles/personal_data.html" %}
     {% include "profile_app/particles/profile_main_info.html" %}
     {% include "profile_app/particles/profile_password.html" %}
     {% include "profile_app/particles/profile_signature.html" %}
+
+    <div class="overlay" id="verifyformOverlay" style="display: none;">
+        {% include 'user_app/forms/verifyform.html' %}
+    </div>
 {% endblock %}
 
 {% block scripts %}
-    <script src="{% static 'profile_app/js/'%}"></script>
+    <script src="{% static 'profile_app/js/settings.js'%}"></script>
 {% endblock %}

@@ -3,11 +3,11 @@
 {% for profile in profiles %}
     <div class="profile-box card user" data-id = "{{ profile.id }}">
         <div class="user-content">
-            <div class="thumb" style="background-color: black;"></div>
+            <img src="{% static 'profile_app/img/avatar.png' %}" class="profile-image">
 
             <div class="username-box">
-                <span class="font-bold">Display Name</span>
-                <span class="font-regular">@{{ profile.email }}</span>
+                <span class="font-bold">{{ profile.profile.pseudonym }}</span>
+                <span class="font-regular">@{{ profile.username }}</span>
             </div>
         </div>
 

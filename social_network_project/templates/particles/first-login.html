@@ -1,18 +1,21 @@
 {% load static %}
 
-<form action="">
-    <div class="customizeBox">
-        <p>Додай деталі про себе</p>
+<form action="{% url 'send_first_login' %}" method="post" id="customizeBox">
+    {% csrf_token %}
+    
+    <span class="font-medium" id="title">Додай деталі про себе</span>
 
-        <p>Псевдонім автора</p>
-        <input type="text" class="font-regular" placeholder="Введіть псевдонім автора">
-        <p>Ім'я користувача</p>
-        <input type="text" class="font-regular" placeholder="@">
-        <button class="continue-button">
-            Продовжити
-        </button>
+    <div id="fields">
+        <label for="pseudonymField" class="font-regular">Псевдонім автора</label>
+        <input name="pseudonym" type="text" class="input" placeholder="Введіть псевдонім автора" id="pseudonymField" required>
+
+        <label for="usernameField" class="font-regular">Ім'я користувача</label>
+        <input name="username" type="text" class="input" placeholder="@" id="usernameField" required>
     </div>
 
+    <div id="alignEndBox">
+        <button type="submit" class="continue-button" id="firstLoginContinue">Продовжити</button>
+    </div>
 </form>
 
 <link rel="stylesheet" href="{% static 'css/particles/first-login.css' %}">

@@ -4,8 +4,9 @@ from django.views.generic import CreateView, FormView, TemplateView
 from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.auth.forms import AuthenticationForm, UserChangeForm
 from django.contrib.auth import login
-from ..forms import RegistrationForm, VerifyCodeForm, LoginForm, FriendActionForm
+from ..forms import RegistrationForm, VerifyCodeForm, LoginForm, FriendActionForm, FirstLoginForm
 from ..models import User, VerifyCode
+from profile_app.models import Profile
 from django.core.mail import send_mail
 from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -35,6 +36,8 @@ class RegistrationView(CreateView):
         user: User = form.save(commit = False)
         user.is_active = False
         user.save()
+
+        profile = Profile.objects.create(user = user)
 
         verify_code = VerifyCode.objects.create(code = 0, user = user)
         verify_code.create_code()
@@ -95,4 +98,20 @@ class CustomLoginView(LoginView):
         return JsonResponse({"success": True})
 
     def form_invalid(self, form: AuthenticationForm):
+        return JsonResponse({"success": False, "errors": form.errors})
+
+class FirstLoginFormView(LoginRequiredMixin, FormView):
+    form_class = FirstLoginForm
+
+    def form_valid(self, form: FirstLoginForm):
+        user: User = self.request.user
+        user.username = form.cleaned_data.get("username")
+        user.profile.pseudonym = form.cleaned_data.get("pseudonym")
+
+        user.save()
+        user.profile.save()
+
+        return JsonResponse({"success": True})
+
+    def form_invalid(self, form):
         return JsonResponse({"success": False, "errors": form.errors})

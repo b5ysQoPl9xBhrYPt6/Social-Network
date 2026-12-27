@@ -29,11 +29,7 @@ class CreatePostView(LoginRequiredMixin, CreateView):
     def form_invalid(self, form: PostForm):
         return JsonResponse({"success": False, "errors": form.errors})
 
-class UserPostView(TemplateView):
-    template_name = 'post_app/user_posts.html'
-    
-
-class MainPageView(ListView, LoginRequiredMixin):
+class MainPageView(LoginRequiredMixin, ListView):
     template_name = "post_app/profile.html"
     model = Post
     context_object_name = "posts"
@@ -81,7 +77,7 @@ class MainPageView(ListView, LoginRequiredMixin):
 
         return super().get(request, *args, **kwargs)
 
-class MyPostsView(View):
+class MyPostsView(LoginRequiredMixin, View):
     def get(self, request: HttpRequest, *args, **kwargs):
         url = reverse("main")
         params = urlencode({"id": request.user.pk})

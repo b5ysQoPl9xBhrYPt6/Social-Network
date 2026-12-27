@@ -137,3 +137,15 @@
     position: relative;
     display: inline-block;
 }
+
+.simple-text-m {
+    font-size: 16px;
+    color: #070A1C;
+    font-family: 'GT Walsheim Medium';
+}
+
+.simple-text-r {
+    font-size: 16px;
+    color: #070A1C;
+    font-family: 'GT Walsheim Regular';
+}

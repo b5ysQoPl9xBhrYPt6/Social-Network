@@ -1,0 +1,14 @@
+{% load static %}
+
+<form  method="post" class="container-form" id="signatureForm" action = "{% url 'update_profile_signature' %}">
+    {% csrf_token %}
+    <p>Пароль</p>
+    <button type="button" class = 'edit-btn show-view' id="editSignatureButton">Редагувати</button>
+    <button type="submit" class = 'save-btn show-edit' id="saveSignatureButton">Зберегти</button>
+    <button type="button" class = 'cancel-btn show-edit' id="cancelSignatureButton">Скасувати</button>
+    
+    <input type = "checkbox" name = "is_text_signature" disabled>
+    <p id = "pseudonym" class = "show-view">{{ user.prpfile.pseudonym }}</p>
+    <input id ="pseudonymInput" name = "pseudonym" value = "{{ user.profile.pseudonym }}"> 
+    <input type = "checkbox" name = "is_image_signature" disabled>
+</form>

@@ -5,7 +5,8 @@
     justify-content: center;
     padding: 16px;
 
-    width: 96%;
+    width: 100%;
+    box-sizing: border-box;
 
     gap: 16px;
     border-radius: 10px;
@@ -13,7 +14,7 @@
     background-color: white;
 }
 
-#editButtonsDiv {
+.editButtonsDiv {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -24,7 +25,7 @@
     gap: 16px;
 }
 
-#pen {
+.pen {
     height: 20px;
 }
 
@@ -48,13 +49,13 @@
     cursor: pointer;
 }
 
-#saveCancelButtonsDiv {
+.saveCancelButtonsDiv {
     display: flex;
     flex-direction: row;
     gap: 16px;
 }
 
-#infoChangeDiv{
+.infoChangeDiv{
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -75,8 +76,11 @@
     color: #543C52;
     border: transparent;
 }
+#addAvatarButton:hover{
+    cursor: pointer;
+}
 
-#nameInput {
+.name-input {
     display: flex;
     flex-direction: column;
     gap: 6px;

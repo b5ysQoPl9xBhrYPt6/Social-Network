@@ -1,14 +1,8 @@
-from io import BytesIO
-
 from django.db import transaction
 
 from .models import *
 from django import forms
-from django.core.files.base import ContentFile
-
-from PIL import Image
-
-COMPRESSION_LIMIT = 5 * 1024 * 1024
+from .utils.compress_image import *
 
 class PostForm(forms.ModelForm):
     def __init__(self, author = None, *args, **kw):
@@ -69,32 +63,5 @@ class PostForm(forms.ModelForm):
             PostImage.objects.create(
                 post = post,
                 original_image = image,
-                compressed_image = self.compress_image(image)
+                compressed_image = compress_image(image)
             )
-
-    def compress_image(self, photo):
-        photo.seek(0)
-        image = Image.open(photo)
-        image = image.convert("RGB")
-        quality = 85
-        width, height = image.size
-        while True:
-            buffer = BytesIO()
-            image.save(buffer, format = "JPEG", quality = quality, optimize = True)
-            if buffer.tell() < COMPRESSION_LIMIT:
-                break
-
-            if quality > 40:
-                quality -= 10
-            else:
-                if width <= 1 or height <= 1:
-                    break
-
-                width = int(width * 0.9)
-                height = int(height * 0.9)
-                image = image.resize((width, height), Image.Resampling.LANCZOS)
-
-        photo.seek(0)
-
-        image_name = f"compressed_{photo.name.rsplit('.', 1)[0]}.jpg"
-        return ContentFile(buffer.getvalue(), name=image_name)

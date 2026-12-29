@@ -7,3 +7,28 @@
 .container-form.edit .show-view{
     display: none;
 }
+
+#settingsNav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+#settingsNav span {
+    color: #81818D;
+    cursor: pointer;
+}
+
+#personalInfoPage {
+    display: flex;
+    flex-direction: column;
+    
+    gap: 6px;
+}
+
+#albumsPage {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}

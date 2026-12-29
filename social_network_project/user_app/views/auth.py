@@ -1,9 +1,11 @@
 from django.forms.models import BaseModelForm
 from django.http import HttpRequest, HttpResponse, JsonResponse
+from django.views import View
 from django.views.generic import CreateView, FormView, TemplateView
 from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.auth.forms import AuthenticationForm, UserChangeForm
 from django.contrib.auth import login
+from django.shortcuts import redirect
 from ..forms import RegistrationForm, VerifyCodeForm, LoginForm, FriendActionForm, FirstLoginForm
 from ..models import User, VerifyCode
 from profile_app.models import Profile
@@ -27,7 +29,10 @@ class AuthView(TemplateView):
         context["email"] = self.request.session.get("email")
 
         return context
-    
+
+class RedirectView(LoginRequiredMixin, View):
+    def get(self, request: HttpRequest, *args, **kwargs):
+        return redirect("main")
 
 class RegistrationView(CreateView):
     form_class = RegistrationForm

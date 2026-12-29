@@ -2,18 +2,33 @@
 
 <form method="post" class="container-form" id="mainInfoForm" action = "{% url 'update_profile_main_info' %}">
     {% csrf_token %}
-    <p>Картка профілю</p>
-    <button type="button" class = 'edit-btn show-view' id="editMainInfoButton">Редагувати</button>
-    <button type="submit" class = 'save-btn show-edit' id="saveMainInfoButton">Зберегти</button>
-    <button type="button" class = 'cancel-btn show-edit' id="cancelMainInfoButton">Скасувати</button>
-    <div>
-        <label for="nameInput">Ім’я</label>
-        <input class="dissabled-input" type="text" name = "first_name" id="nameInput" data-value-original = "{{user.first_name}}" value = "{{user.first_name}}" disabled required>
+    <div class="editButtonsDiv">
+        <span class = 'simple-text-m'>Особиста інформація</span>
+        <div class="saveCancelButtonsDiv">
+            <button type="submit" class = 'save-btn show-edit change-button font-regular' id="saveImageButton">Зберегти</button>
+            <button type="button" class = 'cancel-btn show-edit change-button simple-text-m' id="cancelImageButton">Скасувати</button>
+        </div>
+        <button type="button" class = 'edit-btn show-view change-button simple-text-m' id="editImageButton"><img src="{% static 'profile_app/img/pen.png' %}" class ='pen' alt=""> Редагувати інформацію</button>
+    </div>
+    <div id="personalInfoContainer">
+        <div class="name-input">
+            <label for="nameInput" class="font-regular">Ім’я</label>
+            <input class="dissabled-input input main-info-input" type="text" name = "first_name" id="nameInput" data-value-original = "{{user.first_name}}" value = "{{user.first_name}}" disabled required>
+        </div>
 
-        <label for="lastNameInput">Прізвище</label>
-        <input class="dissabled-input" type="text" name = "last_name" id="lastNameInput" data-value-original = "{{user.last_name}}" value = "{{user.last_name}}" disabled required>
-        
-        <label for="birthDateInput">Дата народження</label>
-        <input class="dissabled-input" type="date" name = "birth_date" id="birthDateInput" data-value-original = "{{user.profile.birth_date|date:'Y-m-d'}}" value = "{{user.profile.birth_date|date:'Y-m-d'}}" disabled required>
+        <div class="name-input">
+            <label for="lastNameInput" class="font-regular">Прізвище</label>
+            <input class="dissabled-input input main-info-input" type="text" name = "last_name" id="lastNameInput" data-value-original = "{{user.last_name}}" value = "{{user.last_name}}" disabled required>
+        </div>
+
+        <div class="name-input">
+            <label for="birthDateInput" class="font-regular">Дата народження</label>
+            <input class="dissabled-input input main-info-input" type="date" name = "birth_date" id="birthDateInput" data-value-original = "{{user.profile.birth_date|date:'Y-m-d'}}" value = "{{user.profile.birth_date|date:'Y-m-d'}}" disabled required>
+        </div>
+
+        <div class="name-input">
+            <label for="emailInput">Email</label>
+            <input class= 'dissabled-input input main-info-input' type="email" name = "email" id="emailInput" data-value-original = "{{user.email}}" value = "{{user.email}}" disabled required>
+        </div>
     </div>
 </form>

@@ -56,3 +56,10 @@
 .main-span {
     font-size: 20px;
 }
+
+#buttons {
+    display: flex;
+    flex-direction: row;
+
+    gap: 6px;
+}

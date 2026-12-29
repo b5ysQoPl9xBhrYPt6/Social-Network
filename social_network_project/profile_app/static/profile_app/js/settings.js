@@ -1,6 +1,5 @@
 const editButtons = document.querySelectorAll('.edit-btn')
 const cancelButtons = document.querySelectorAll('.cancel-btn')
-const saveButtons = document.querySelectorAll('.save-btn')
 
 const addAvatarButton = document.querySelector('#addAvatarButton')
 const addAvatarInput = document.querySelector('#addAvatarInput')
@@ -46,6 +45,21 @@ cancelImageButton.addEventListener('click' , ()=>{
 const imageForm = document.querySelector('#imageForm')
 const username = document.querySelector("#username")
 
+function sendingForm(form, execute) {
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault()
+        const response = await fetch(form.action, {
+            method: "POST",
+            headers: {
+                "X-CSRFToken": form.querySelector("input[name='csrfmiddlewaretoken']").value
+            },
+            body: new FormData(form)
+        })
+        const data = await response.json()
+        execute(data)
+    })
+}
+
 sendingForm(imageForm , (data)=>{
     console.log(data);
     
@@ -77,22 +91,24 @@ sendingForm(passwordForm , (data)=>{
     newPassword2.value = ""
 })
 
+const confirmEmailModal = document.querySelector('#confirmEmailModal')
 
 const mainInfoForm = document.querySelector('#mainInfoForm')
 const nameInput = document.querySelector("#nameInput")
+const emailInput = document.querySelector("#emailInput")
 const lastNameInput = document.querySelector("#lastNameInput")
 const birthDateInput = document.querySelector("#birthDateInput")
 const cancelMainInfoButton = document.querySelector("#cancelMainInfoButton")
+const verifyformOverlay = document.querySelector("#verifyformOverlay")
 
 cancelMainInfoButton.addEventListener('click' , ()=>{
     nameInput.value = nameInput.dataset.valueOriginal
+    emailInput.value = emailInput.dataset.valueOriginal
     lastNameInput.value = lastNameInput.dataset.valueOriginal
     birthDateInput.value = birthDateInput.dataset.valueOriginal
 })
 
 sendingForm(mainInfoForm , (data)=>{
-    console.log(data);
-    
     mainInfoForm.classList.remove('edit')
     nameInput.dataset.valueOriginal = nameInput.value
     lastNameInput.dataset.valueOriginal = lastNameInput.value
@@ -100,11 +116,31 @@ sendingForm(mainInfoForm , (data)=>{
     mainInfoForm.querySelectorAll(".dissabled-input").forEach(input=>{
         input.disabled = true
     })
+
+    if (data.change_email){
+        verifyformOverlay.removeAttribute("style")
+    };
 })
 
-saveButtons.forEach((button) => {
-    const form = button.closest('.form')
-    button.addEventListener('submit', async (event) => {
-        form.remove('hidden')
-    })
+sendingForm(confirmEmailModal.querySelector('form'), (data)=>{
+    if (data.success){
+        emailInput.value = data.email
+        emailInput.dataset.valueOriginal = data.email
+        verifyformOverlay.setAttribute("style", "display: none;")
+    }else{
+        console.log(data.errors)
+    }
+})
+
+confirmEmailModal.querySelector("button[type='reset']").addEventListener("click", ()=>{
+    emailInput.value = emailInput.dataset.valueOriginal
+    verifyformOverlay.setAttribute("style", "display: none;")
+})
+
+
+const signatureForm = document.querySelector('#signatureForm')
+const cancelSignatureButton = document.querySelector('#cancelSignatureButton')
+
+sendingForm(signatureForm, (data)=>{
+    
 })

@@ -2,15 +2,15 @@
 
 <form method="post" class="container-form" id="imageForm" enctype="multipart/form-data" action = "{% url 'update_profile_image' %}">
     {% csrf_token %}
-    <div id="editButtonsDiv">
+    <div class="editButtonsDiv">
         <span class = 'simple-text-m'>Картка профілю</span>
-        <div id="saveCancelButtonsDiv">
+        <div class="saveCancelButtonsDiv">
             <button type="submit" class = 'save-btn show-edit change-button simple-text-m' id="saveImageButton">Зберегти</button>
-            <button type="button" class = 'cancel-btn show-edit change-button simple-text-m' id="cancelImageButton">Скасувати</button>
+            <button type="button" class = 'cancel-btn show-edit change-button simple-text-m' id="cancelMainInfoButton">Скасувати</button>
         </div>
-        <button type="button" class = 'edit-btn show-view change-button simple-text-m' id="editImageButton"><img src="{% static 'profile_app/img/pen.png' %}" id ='pen' alt=""> Редагувати інформацію</button>
+        <button type="button" class = 'edit-btn show-view change-button simple-text-m' id="editImageButton"><img src="{% static 'profile_app/img/pen.png' %}" class ='pen' alt=""> Редагувати інформацію</button>
     </div>
-    <div id="infoChangeDiv">
+    <div class="infoChangeDiv">
         {% if user.profile.avatar %}
             <img id="avatarImg" data-original-src="{{ user.profile.avatar.url }}" src="{{ user.profile.avatar.url }}" alt="">
         {% else %}
@@ -20,11 +20,14 @@
             <button type="button" id="addAvatarButton" class="simple-text-m">+ Додайте фото</button>
             <input style="display:none" type="file" id="addAvatarInput" name = "avatar" accept="image/*">
         </div>
-        <span>{{user.first_name}} {{user.last_name}}</span>
-        <span class = "show-view simple-text-m" id="username">@{{user.username}}</span>
-        <div class = "show-edit" id="nameInput">
+        <!-- <span class = "show-view simple-text-m" id="username">{{user.profile.pseudonym}}</span> -->
+        <div class = "show-edit name-input">
             <span class="simple-text-r">Ім’я користувача</span>
             <input type = "text" id="usernameInput" class="input" name = "username" value = "{{user.username}}" data-original-value='{{user.username}}' >
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+            <span class="font-bold" style="font-size: 24px;">{{user.first_name}} {{user.last_name}}</span>
+            <span class="font-regular">@{{ user.username }}</span>
         </div>
     </div>
 </form>
